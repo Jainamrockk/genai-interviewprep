@@ -34,6 +34,8 @@
   const fitsRL = (q, r, x) => (!r || q.r.includes(r)) && (!x || q.x.includes(x));
   const QBY = Object.fromEntries(QB.map(q => [q.id, q]));
   const TOP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+  const SAY = window.SAY || {};
+  const SDX = window.SDX || {};
   const SRC = window.SOURCES;
   const companyOf = key => (SRC[key] && SRC[key].type !== "list") ? SRC[key].label.split(" · ")[0] : null;
   const allCompanies = [...new Set(QB.flatMap(q => (q.s || []).map(companyOf).filter(Boolean)))].sort();
@@ -41,7 +43,7 @@
 
   // ───────── storage ─────────
   const KEY = "gaiprep.v1";
-  const def = { status: {}, notes: {}, bookmarks: {}, cards: {}, quiz: [], mock: [], stories: [], plan: null, planDone: {}, ats: { resume: "", jd: "" }, theme: null, streak: { last: null, count: 0 } };
+  const def = { status: {}, notes: {}, bookmarks: {}, cards: {}, quiz: [], mock: [], stories: [], plan: null, planDone: {}, ats: { resume: "", jd: "" }, theme: null, streak: { last: null, count: 0 }, learned: {}, checks: {} };
   let S;
   try { S = Object.assign({}, def, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { S = { ...def }; }
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
@@ -116,11 +118,11 @@
     <section class="hero">
       <div>
         <h1>Crack your <span class="grad">Gen AI interview</span></h1>
-        <p class="lead">${QB.length} questions with model answers, drawn from real interview reports at ${allCompanies.length}+ companies, plus mock interviews, an ATS resume checker, system design drills and a study plan. Everything stays in your browser.</p>
+        <p class="lead">Learn each topic, then read ${QB.length} interview questions with answers written the way you would say them, drawn from interview reports at ${allCompanies.length}+ companies worldwide. Then test yourself with quizzes and mock interviews. Everything stays in your browser.</p>
         <div class="row gap">
-          <a class="btn primary" href="#/mock">Start a mock interview</a>
-          <a class="btn" href="#/ats">Check my resume (ATS)</a>
-          <a class="btn ghost" href="#/questions">Browse questions</a>
+          <a class="btn primary" href="#/learn">Start the learning path</a>
+          <a class="btn" href="#/questions">Browse questions</a>
+          <a class="btn ghost" href="#/mock">Mock interview</a>
         </div>
       </div>
       <div class="stats">
@@ -136,16 +138,16 @@
       <div class="row between"><h3>Question of the day</h3><span class="muted">${TOP[qod.t].icon} ${TOP[qod.t].name}</span></div>
       <p class="qtext">${escH(qod.q)}</p>
       <div class="row gap wrap">${srcChips(qod.s)}</div>
-      <details><summary>Show model answer</summary><div class="answer">${md(qod.a)}</div></details>
+      <details><summary>Show the answer</summary><div class="answer">${md(SAY[qod.q] || qod.a)}</div></details>
     </section>
-    <h2 class="section-title">Pick a topic</h2>
+    <h2 class="section-title">Pick a topic <a class="small" href="#/learn">or follow the learning path →</a></h2>
     <div class="grid topics">
       ${TOPICS.map(t => { const qs = QB.filter(q => q.t === t.id); const k = qs.filter(q => statusOf(q.id) === "known").length;
         return `<a class="card topic" href="#/questions?topic=${t.id}"><div class="ticon">${t.icon}</div><div class="tname">${t.name}</div><div class="muted small">${qs.length} questions · ${k} mastered</div><div class="bar"><i style="width:${pct(k, qs.length)}%"></i></div></a>`; }).join("")}
     </div>
     <h2 class="section-title">Tools</h2>
     <div class="grid tools">
-      ${[["#/mock","🎙️","Mock interview","Timed questions, voice or typed answers, key-point scoring"],["#/quiz","✅","Quick quiz",MCQS.length+" MCQs with explanations"],["#/flashcards","🗂️","Flashcards","Spaced repetition so you revise what you forget"],["#/system-design","🏗️","System design",SYSDESIGN.length + " GenAI design cases with a framework"],["#/companies","🏢","Company prep","Round structure and reported questions"],["#/ats","📄","ATS checker","Resume vs job description score and fixes"],["#/star","⭐","STAR stories","Build and rehearse behavioral answers"],["#/plan","🗓️","Study plan","Day-by-day plan to your interview date"],["#/cheatsheet","📐","Cheat sheet","Formulas, memory math, tools"]]
+      ${[["#/learn","🧭","Learning path",(window.LESSONS || []).length+" topic lessons, each ending in a quiz"],["#/rounds","🗣️","Interview rounds",(window.ROUNDS || []).length+" guides: what to say first, then next"],["#/projects","🛠️","Portfolio projects",(window.PROJECTS || []).length+" projects by role and level"],["#/mock","🎙️","Mock interview","Timed questions, voice or typed answers, key-point scoring"],["#/quiz","✅","Quick quiz",MCQS.length+" MCQs with explanations"],["#/flashcards","🗂️","Flashcards","Spaced repetition so you revise what you forget"],["#/system-design","🏗️","System design",SYSDESIGN.length + " design cases with diagrams and walkthroughs"],["#/companies","🏢","Company prep","Round structure and reported questions"],["#/ats","📄","ATS checker","Resume vs job description score and fixes"],["#/star","⭐","STAR stories","Build and rehearse behavioral answers"],["#/plan","🗓️","Study plan","Day-by-day plan to your interview date"],["#/cheatsheet","📐","Cheat sheet","Formulas, memory math, tools"]]
         .map(([h, i, n, d]) => `<a class="card tool" href="${h}"><span class="ticon">${i}</span><div><div class="tname">${n}</div><div class="muted small">${d}</div></div></a>`).join("")}
     </div>`;
   };
@@ -197,10 +199,12 @@
       </div>
       <h3 class="qtext">${escH(q.q)}</h3>
       <div class="row gap wrap">${srcChips(q.s)}<span class="chip chip-muted" title="Experience level">${q.x.map(x => LEVELS[x]).join(", ")}</span></div>
-      <details ${open ? "open" : ""}><summary>Model answer</summary>
+      <details ${open ? "open" : ""}><summary>${SAY[q.q] ? "Answer, the way you'd say it" : "Model answer"}</summary>
+        ${SAY[q.q] ? `<div class="answer say-ans">${md(SAY[q.q])}</div><details class="notes"><summary>Detailed notes, key points and follow-ups</summary>` : ""}
         <div class="answer">${md(q.a)}</div>
         ${q.k && q.k.length ? `<div class="kp"><b>What interviewers listen for</b><ul>${q.k.map(k => `<li>${escH(k)}</li>`).join("")}</ul></div>` : ""}
         ${q.f && q.f.length ? `<div class="kp follow"><b>Likely follow-ups</b><ul>${q.f.map(k => `<li>${escH(k)}</li>`).join("")}</ul></div>` : ""}
+        ${SAY[q.q] ? "</details>" : ""}
         <textarea class="note" placeholder="Your notes / your own version of the answer (saved in this browser)">${escH(S.notes[q.id] || "")}</textarea>
       </details>
       <div class="row gap status">
@@ -253,7 +257,7 @@
   };
 
   // ───────── quiz ─────────
-  routes["/quiz"] = () => {
+  routes["/quiz"] = (p) => {
     app.innerHTML = `<h1>Quick quiz</h1>
       <div class="card row gap wrap">
         <select id="qzt"><option value="">All topics</option>${TOPICS.filter(t => MCQS.some(m => m[0] === t.id)).map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join("")}</select>
@@ -262,6 +266,7 @@
         <button class="btn primary" id="qzgo">Start</button></div>
       <div id="qzw"></div>
       ${S.quiz.length ? `<h3>Recent results</h3><div class="hist">${S.quiz.slice(-8).reverse().map(r => `<span class="pill">${new Date(r.at).toLocaleDateString()} · ${r.topic ? TOP[r.topic].name : "All"} · <b>${r.score}%</b></span>`).join("")}</div>` : ""}`;
+    if (p.t && TOP[p.t]) $("#qzt").value = p.t;
     $("#qzgo").onclick = () => {
       const t = $("#qzt").value, n = +$("#qzn").value, rr = $("#qzr").value, xx = $("#qzx").value;
       let pool = shuffle(MCQS.filter(m => (!t || m[0] === t) && (!rr || mcqRoles(m).includes(rr)) && (!xx || mcqLevels(m).includes(xx)))).slice(0, n);
@@ -287,7 +292,7 @@
   };
 
   // ───────── mock interview ─────────
-  routes["/mock"] = () => {
+  routes["/mock"] = (p) => {
     const rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     app.innerHTML = `<h1>Mock interview</h1>
       <div class="card setup">
@@ -310,6 +315,7 @@
       </div>
       <div id="mw"></div>
       ${S.mock.length ? `<h3>Past mock interviews</h3><div class="hist">${S.mock.slice(-8).reverse().map(r => `<span class="pill">${new Date(r.at).toLocaleDateString()} · ${escH(r.style)} · <b>${r.score}%</b></span>`).join("")}</div>` : ""}`;
+    if (p.topic && TOP[p.topic]) $("#mstyle").value = "t:" + p.topic;
     $("#mgo").onclick = () => {
       const style = $("#mstyle").value, n = +$("#mn").value, secs = +$("#mtime").value, rr = $("#mr").value, xx = $("#mx").value;
       const QBF = QB.filter(q => fitsRL(q, rr, xx)).length >= n ? QB.filter(q => fitsRL(q, rr, xx)) : QB;
@@ -379,6 +385,7 @@
   // ───────── system design ─────────
   routes["/system-design"] = () => {
     app.innerHTML = `<h1>GenAI system design</h1>
+      <p class="lead">${SYSDESIGN.filter(d => SDX[d.title]).length} of ${SYSDESIGN.length} cases have an architecture diagram and a step-by-step walkthrough of what to say. Open a case to see them.</p>
       <div class="card framework"><h3>A framework that works in the room (≈45 min)</h3>
       <ol><li><b>Clarify (5 min):</b> users, scale (docs, QPS, concurrent users), latency and cost budget, data sensitivity, success metric.</li>
       <li><b>High-level design (10 min):</b> ingestion → storage/index → orchestration → model serving → UI; draw data flow.</li>
@@ -392,7 +399,14 @@
         <div><h4>Deep-dive talking points</h4><ul>${d.deep.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div>
         <div><h4>Metrics</h4><ul>${d.metrics.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div>
         <div><h4>Pitfalls to mention</h4><ul>${d.pitfalls.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div></div>
+        <div class="sdx" data-i="${i}"></div>
         <div class="row gap"><button class="btn sm" data-practice="${i}">⏱ Practise this (45 min timer)</button></div></details>`).join("")}`;
+    const fillSD = d => { const b = $(".sdx", d); if (!b || b.dataset.done) return; b.dataset.done = 1; const x = SDX[SYSDESIGN[+b.dataset.i].title]; if (!x) return;
+      b.innerHTML = `${diagram(Object.assign({ title: "Architecture" }, x.diagram))}
+        <h4>Step-by-step: how to run this in the interview</h4><ol class="rsteps">${(x.steps || []).map(st => `<li><b>${escH(st.phase)}</b>${st.minutes ? ` <span class="muted small">≈${escH(String(st.minutes))} min</span>` : ""}<div class="say">${md(st.say || "")}</div><div>${md(st.detail || "")}</div></li>`).join("")}</ol>
+        ${x.tradeoffs && x.tradeoffs.length ? `<h4>Trade-offs to discuss</h4><ul>${x.tradeoffs.map(t => `<li>${md(typeof t === "string" ? t : JSON.stringify(t)).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>` : ""}
+        ${x.followups && x.followups.length ? `<h4>Follow-ups the interviewer may ask</h4><ul>${x.followups.map(t => `<li>${md(typeof t === "string" ? t : JSON.stringify(t)).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>` : ""}`; };
+    $$("details.sd").forEach(d => d.addEventListener("toggle", () => d.open && fillSD(d)));
     $$("[data-practice]").forEach(b => b.onclick = e => { e.preventDefault(); let left = 45 * 60; const tag = document.createElement("span"); tag.className = "timer"; b.replaceWith(tag);
       const h = setInterval(() => { if (!document.body.contains(tag)) return clearInterval(h); left--; tag.textContent = "⏱ " + fmt(Math.max(0, left)); if (left <= 0) clearInterval(h); }, 1000); tag.textContent = "⏱ 45:00"; });
   };
@@ -539,6 +553,149 @@
     app.innerHTML = `<h1>Research sources</h1><p class="muted">Questions were collected from these pages in December 2026. Company tags only appear where a report from that company mentions the question or topic.</p>
       ${Object.entries(groups).map(([k, h]) => `<div class="card"><h3>${h}</h3><ul>${Object.values(SRC).filter(s => s.type === k).map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${escH(s.label)}</a> <span class="muted small">· ${escH(s.site)}</span></li>`).join("")}</ul></div>`).join("")}`;
   };
+
+  // ───────── diagrams ─────────
+  const LANES = [["user", "Users & clients"], ["edge", "Gateway & auth"], ["app", "Services & orchestration"], ["ai", "Models"], ["data", "Data & storage"], ["ops", "Monitoring & eval"]];
+  function diagram(spec) {
+    if (!spec || !spec.nodes || !spec.nodes.length) return "";
+    const lanes = LANES.filter(([k]) => spec.nodes.some(n => n.lane === k));
+    const colW = 200, boxW = 168, boxH = 48, gapY = 22, top = 44, padX = 16;
+    const pos = {}; let maxRows = 0;
+    lanes.forEach(([k], ci) => { const ns = spec.nodes.filter(n => n.lane === k); maxRows = Math.max(maxRows, ns.length);
+      ns.forEach((n, ri) => { pos[n.id] = { x: padX + ci * colW, y: top + ri * (boxH + gapY), ci }; }); });
+    spec.nodes.filter(n => !pos[n.id]).forEach((n, i) => { pos[n.id] = { x: padX, y: top + (maxRows + i) * (boxH + gapY), ci: 0 }; maxRows++; });
+    const W = padX * 2 + lanes.length * colW - (colW - boxW), H = top + maxRows * (boxH + gapY) + 10;
+    const wrap = s => { const words = String(s).split(" "); const lines = [""]; words.forEach(w => { if ((lines[lines.length - 1] + " " + w).trim().length > 22 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + " " + w).trim(); }); return lines.slice(0, 2); };
+    let edges = "", labels = "";
+    (spec.edges || []).forEach(e => { const a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
+      let x1, y1, x2, y2, d;
+      if (a.ci < b.ci) { x1 = a.x + boxW; y1 = a.y + boxH / 2; x2 = b.x; y2 = b.y + boxH / 2; const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
+      else if (a.ci > b.ci) { x1 = a.x; y1 = a.y + boxH / 2 + 8; x2 = b.x + boxW; y2 = b.y + boxH / 2 + 8; const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1 + 30} ${mx},${y2 + 30} ${x2},${y2}`; }
+      else { const down = b.y > a.y; x1 = a.x + boxW / 2; y1 = down ? a.y + boxH : a.y; x2 = b.x + boxW / 2; y2 = down ? b.y : b.y + boxH; if (Math.abs(b.y - a.y) > boxH + gapY + 1) { x1 = x2 = a.x + boxW - 14; } d = `M${x1},${y1} L${x2},${y2}`; }
+      edges += `<path class="dg-e" d="${d}" marker-end="url(#dgarrow)"/>`;
+      if (e.label) labels += `<text class="dg-el" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 5}" text-anchor="middle">${escH(e.label)}</text>`;
+    });
+    const heads = lanes.map(([k, name], ci) => `<text class="dg-lane" x="${padX + ci * colW + boxW / 2}" y="20" text-anchor="middle">${name}</text>`).join("");
+    const boxes = spec.nodes.map(n => { const p = pos[n.id], ls = wrap(n.label);
+      return `<g class="dg-n dg-${escH(n.lane || "app")}"><rect x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}" rx="10"/>${ls.map((l, i) => `<text x="${p.x + boxW / 2}" y="${p.y + boxH / 2 + (i - (ls.length - 1) / 2) * 15 + 5}" text-anchor="middle">${escH(l)}</text>`).join("")}</g>`; }).join("");
+    return `<figure class="diagram">${spec.title ? `<figcaption>${escH(spec.title)}</figcaption>` : ""}<div class="scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escH(spec.title || "Architecture diagram")}">
+      <defs><marker id="dgarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs>
+      ${heads}${edges}${boxes}${labels}</svg></div></figure>`;
+  }
+
+  // ───────── quiz runner (shared by the quiz page and topic lessons) ─────────
+  function runQuiz(w, pool, topic, done) {
+    let i = 0, right = 0;
+    const show = () => {
+      if (i >= pool.length) { const sc = pct(right, pool.length); S.quiz.push({ at: Date.now(), topic, score: sc }); save(); touchStreak();
+        w.innerHTML = `<div class="card center"><h2>${sc}%</h2><p>${right} of ${pool.length} correct. ${sc >= 80 ? "Strong. Try a mock interview on this next." : "Read the explanations, revisit the lesson sections you missed, then try again."}</p><div class="row gap center">${done || ""}</div></div>`; return; }
+      const [tp, qq, opts, ans, why] = pool[i];
+      const order = shuffle(opts.map((o, k) => k));
+      w.innerHTML = `<div class="card"><div class="muted small">Question ${i + 1} / ${pool.length} · ${TOP[tp] ? TOP[tp].name : tp}</div><h3>${escH(qq)}</h3>
+        <div class="opts">${order.map(k => `<button class="opt" data-k="${k}">${escH(opts[k])}</button>`).join("")}</div><div class="why"></div></div>`;
+      $$(".opt", w).forEach(b => b.onclick = () => {
+        const k = +b.dataset.k; if (k === ans) right++;
+        $$(".opt", w).forEach(x => { x.disabled = true; if (+x.dataset.k === ans) x.classList.add("right"); });
+        if (k !== ans) b.classList.add("wrong");
+        $(".why", w).innerHTML = `<p class="explain">${k === ans ? "✓ Correct. " : "✗ Not quite. "}${escH(why)}</p><button class="btn primary nextq">${i + 1 < pool.length ? "Next" : "See score"}</button>`;
+        $(".nextq", w).onclick = () => { i++; show(); };
+      });
+    };
+    show();
+  }
+
+  // ───────── learning path ─────────
+  const LESSONS = Object.fromEntries((window.LESSONS || []).map(l => [l.t, l]));
+  const PATH = ["ml", "nlp", "llm", "tok", "prompt", "rag", "vdb", "frameworks", "agents", "ft", "eval", "infer", "ops", "cloud", "safety", "multimodal", "python", "coding", "behavioral"].filter(t => TOP[t]);
+  S.learned = S.learned || {}; S.checks = S.checks || {};
+  routes["/learn"] = (p) => {
+    if (p.t && TOP[p.t]) return lessonPage(p.t, p.step || "1");
+    const doneN = PATH.filter(t => S.learned[t]).length;
+    app.innerHTML = `<h1>Learning path</h1>
+      <p class="lead">Go topic by topic: <b>1. learn the concept</b>, <b>2. read the interview questions with answers</b>, <b>3. take the quiz</b>. Then practise with mock interviews and the <a href="#/rounds">interview round guides</a>.</p>
+      <div class="card row between wrap"><span>${doneN} of ${PATH.length} lessons done</span><div class="bar" style="flex:1;min-width:160px;margin-left:12px"><i style="width:${pct(doneN, PATH.length)}%"></i></div></div>
+      <div class="grid topics">${PATH.map((t, i) => { const L = LESSONS[t]; const nq = QB.filter(q => q.t === t).length, nm = MCQS.filter(m => m[0] === t).length;
+        return `<a class="card topic ${S.learned[t] ? "done" : ""}" href="#/learn?t=${t}"><div class="row between"><span class="ticon">${TOP[t].icon}</span><span class="muted small">Step ${i + 1}${S.learned[t] ? " · ✓ done" : ""}</span></div>
+          <div class="tname">${TOP[t].name}</div><div class="muted small">${L ? L.minutes + " min lesson · " : ""}${nq} questions · ${nm} quiz items</div></a>`; }).join("")}</div>`;
+  };
+  function lessonPage(t, step) {
+    const L = LESSONS[t], T = TOP[t], idx = PATH.indexOf(t), next = PATH[idx + 1];
+    const qs = QB.filter(q => q.t === t), mc = MCQS.filter(m => m[0] === t);
+    const tab = (n, label) => `<a class="step ${step === n ? "on" : ""}" href="#/learn?t=${t}&step=${n}">${label}</a>`;
+    app.innerHTML = `<div class="row between wrap"><a class="muted" href="#/learn">← Learning path</a><span class="muted small">Topic ${idx + 1} of ${PATH.length}</span></div>
+      <h1>${T.icon} ${escH(L ? L.title : T.name)}</h1>
+      <div class="steps">${tab("1", "1 · Learn the concept")}${tab("2", `2 · Interview questions (${qs.length})`)}${tab("3", `3 · Quiz (${mc.length})`)}</div>
+      <div id="lp"></div>`;
+    const w = $("#lp");
+    if (step === "1") {
+      if (!L) { w.innerHTML = `<div class="card">This topic has no lesson yet. Go to the interview questions.</div>`; return; }
+      w.innerHTML = `<div class="card lesson"><div class="muted small">About ${L.minutes} minutes</div>${md(L.intro)}</div>
+        <div class="card toc"><b>In this lesson</b><ol>${L.sections.map((s, i) => `<li><a href="#/learn?t=${t}" data-sec="${i}">${escH(s.h)}</a></li>`).join("")}</ol></div>
+        ${L.sections.map((s, i) => `<section class="card lesson" id="sec${i}"><h2>${escH(s.h)}</h2>${md(s.md)}</section>${i === 1 && L.diagram ? `<div class="card">${diagram(L.diagram)}</div>` : ""}`).join("")}
+        ${L.approach && L.approach.length ? `<div class="card tip"><h2>How to answer questions on this in the interview</h2><ol>${L.approach.map(x => `<li>${md(x).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ol></div>` : ""}
+        ${L.mistakes && L.mistakes.length ? `<div class="card warnbox"><h2>Common mistakes</h2><ul>${L.mistakes.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div>` : ""}
+        ${L.checklist && L.checklist.length ? `<div class="card"><h2>Before the interview, make sure you can explain</h2><ul class="checklist">${L.checklist.map((x, i) => `<li><label class="check"><input type="checkbox" data-ck="${t}:${i}" ${S.checks[t + ":" + i] ? "checked" : ""}> ${escH(x)}</label></li>`).join("")}</ul></div>` : ""}
+        <div class="row gap wrap"><button class="btn ${S.learned[t] ? "ok" : ""}" id="lmark">${S.learned[t] ? "✓ Lesson done" : "Mark lesson as done"}</button><a class="btn primary" href="#/learn?t=${t}&step=2">Next: interview questions →</a></div>`;
+      $$("[data-sec]", w).forEach(a => a.onclick = e => { e.preventDefault(); $("#sec" + a.dataset.sec).scrollIntoView({ behavior: "smooth" }); });
+      $$("[data-ck]", w).forEach(c => c.onchange = () => { S.checks[c.dataset.ck] = c.checked; save(); });
+      $("#lmark").onclick = () => { S.learned[t] = !S.learned[t]; save(); touchStreak(); lessonPage(t, "1"); };
+    } else if (step === "2") {
+      let shown = 25; const r = S.role || "", x = S.lvl || "";
+      w.innerHTML = `<div class="card filters">${roleSel("lr", r)}${levelSel("lx", x)}<select id="ld"><option value="">Any difficulty</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select>
+        <span class="muted small" id="lcount"></span></div>
+        <p class="muted small">Each answer is written the way you'd say it in the room. Open "Detailed notes" for the full explanation, key points and follow-ups.</p>
+        <div id="llist"></div><div class="center" id="lmore"></div>
+        <div class="row gap wrap"><a class="btn" href="#/learn?t=${t}&step=1">← Back to the lesson</a><a class="btn primary" href="#/learn?t=${t}&step=3">Next: quiz →</a></div>`;
+      let list = [];
+      const render = () => { S.role = $("#lr").value; S.lvl = $("#lx").value; save(); const dd = $("#ld").value;
+        list = qs.filter(q => fitsRL(q, S.role, S.lvl) && (!dd || q.d === dd)).sort((a, b) => "EMH".indexOf(a.d) - "EMH".indexOf(b.d)); shown = 25;
+        $("#lcount").textContent = `${list.length} of ${qs.length} questions`; $("#llist").innerHTML = ""; more(); };
+      const more = () => { const start = $$("#llist article.q").length; const tmp = document.createElement("div"); tmp.innerHTML = list.slice(start, shown).map(q => qCard(q, true)).join(""); bindQ(tmp); while (tmp.firstChild) $("#llist").appendChild(tmp.firstChild);
+        $("#lmore").innerHTML = list.length > shown ? `<button class="btn" id="lm">Show more (${list.length - shown} left)</button>` : ""; if ($("#lm")) $("#lm").onclick = () => { shown += 25; more(); }; };
+      $$("#lr, #lx, #ld").forEach(el => el.onchange = render); render();
+    } else {
+      if (!mc.length) { w.innerHTML = `<div class="card">No quiz items for this topic yet.</div>`; return; }
+      w.innerHTML = `<div class="card row gap wrap"><span>${mc.length} questions on what you just learned.</span><select id="lqn"><option value="10">10 questions</option><option value="20">20 questions</option><option value="999">All ${mc.length}</option></select><button class="btn primary" id="lqgo">Start quiz</button></div><div id="lqw"></div>`;
+      const nextBtns = `<a class="btn" href="#/learn?t=${t}&step=1">Revisit the lesson</a><a class="btn" href="#/mock?topic=${t}">Mock interview on ${escH(T.name)}</a>${next ? `<a class="btn primary" href="#/learn?t=${next}">Next topic: ${escH(TOP[next].name)} →</a>` : ""}`;
+      $("#lqgo").onclick = () => { S.learned[t] = true; save(); runQuiz($("#lqw"), shuffle(mc).slice(0, +$("#lqn").value), t, nextBtns); $("#lqgo").closest(".card").style.display = "none"; };
+    }
+  }
+
+  // ───────── interview round guides ─────────
+  const ROUNDS = window.ROUNDS || [];
+  routes["/rounds"] = (p) => {
+    app.innerHTML = `<h1>How to approach each interview round</h1>
+      <p class="lead">What each round tests, what to say first and next, a worked example, and the do's and don'ts.</p>
+      <div class="card toc"><ol>${ROUNDS.map((r, i) => `<li><a href="#/rounds" data-r="${i}">${escH(r.name)}</a> <span class="muted small">${escH(r.duration || "")}</span></li>`).join("")}</ol></div>
+      ${ROUNDS.map((r, i) => `<details class="card round" id="round${i}" ${p.r == i ? "open" : ""}><summary><h2>${escH(r.name)}</h2><div class="muted small">${escH(r.when || "")}${r.duration ? " · " + escH(r.duration) : ""}</div></summary>
+        <div class="rbody" data-i="${i}"></div></details>`).join("")}`;
+    const fill = d => { const b = $(".rbody", d); if (b.dataset.done) return; b.dataset.done = 1; const r = ROUNDS[+b.dataset.i];
+      b.innerHTML = `${md(r.what || "")}
+        <h3>Step by step</h3><ol class="rsteps">${(r.steps || []).map(s => `<li><b>${escH(s.h)}</b><div class="say">${md(s.say || "")}</div><div class="muted">${md(s.tip || "")}</div></li>`).join("")}</ol>
+        ${r.example ? `<h3>Worked example</h3><div class="card inner"><p><b>${escH(r.example.q)}</b></p>${md(r.example.walkthrough || "")}</div>` : ""}
+        <div class="grid2"><div><h3>Do</h3><ul>${(r.dos || []).map(x => `<li>${escH(x)}</li>`).join("")}</ul></div><div><h3>Don't</h3><ul>${(r.donts || []).map(x => `<li>${escH(x)}</li>`).join("")}</ul></div></div>`; };
+    $$("details.round").forEach(d => { if (d.open) fill(d); d.addEventListener("toggle", () => d.open && fill(d)); });
+    $$("[data-r]").forEach(a => a.onclick = e => { e.preventDefault(); const d = $("#round" + a.dataset.r); d.open = true; fill(d); d.scrollIntoView({ behavior: "smooth" }); });
+  };
+
+  // ───────── portfolio projects ─────────
+  const PROJECTS = window.PROJECTS || [];
+  routes["/projects"] = () => {
+    app.innerHTML = `<h1>Projects that get you selected</h1>
+      <p class="lead">Pick projects that match the role and level you're targeting. Each one says what it proves, how to build it, and how to talk about it in the interview.</p>
+      <div class="card filters">${roleSel("pr", S.role || "")}${levelSel("px", S.lvl || "")}<span class="muted small" id="pcount"></span></div><div id="plist"></div>`;
+    const render = () => { const r = $("#pr").value, x = $("#px").value;
+      const list = PROJECTS.filter(pj => (!r || pj.roles.includes(r)) && (!x || pj.levels.includes(x)));
+      $("#pcount").textContent = `${list.length} of ${PROJECTS.length} projects`;
+      $("#plist").innerHTML = list.map(pj => `<details class="card proj"><summary><h3>${escH(pj.title)}</h3><div class="row gap wrap">${pj.roles.map(k => `<span class="chip chip-list">${ROLES[k] || k}</span>`).join("")}${pj.levels.map(k => `<span class="chip chip-muted">${LEVELS[k] || k}</span>`).join("")}</div></summary>
+        <div class="grid2"><div><h4>What it proves</h4><ul>${pj.shows.map(s => `<li>${escH(s)}</li>`).join("")}</ul></div><div><h4>Stack</h4><div class="row gap wrap">${pj.stack.map(s => `<span class="pill">${escH(s)}</span>`).join("")}</div></div></div>
+        <h4>Build it in this order</h4><ol>${pj.scope.map(s => `<li>${md(s).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ol>
+        ${pj.stretch && pj.stretch.length ? `<h4>Stretch goals that stand out</h4><ul>${pj.stretch.map(s => `<li>${escH(s)}</li>`).join("")}</ul>` : ""}
+        <h4>How to talk about it in the interview</h4><div class="answer">${md(pj.talk || "")}</div>
+        <h4>Resume line</h4><p class="say">${escH(pj.resume || "")}</p></details>`).join("") || `<div class="card empty">No projects match these filters.</div>`; };
+    $$("#pr, #px").forEach(el => el.onchange = () => { S.role = $("#pr").value; S.lvl = $("#px").value; save(); render(); }); render();
+  };
+
 
   // ───────── settings: theme, export/import ─────────
   function applyTheme() { const t = S.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀️" : "🌙"; }

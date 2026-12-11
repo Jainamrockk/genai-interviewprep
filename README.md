@@ -3,14 +3,15 @@
 A free, no-login web app for preparing for Generative AI / LLM engineer interviews.
 
 ## What's inside
-- **Question bank**: 1,049 questions across 19 topics (LLM basics, tokenization, prompting, RAG, vector DBs, fine-tuning, agents, evaluation, inference, LLMOps, safety, ML fundamentals, Python, multimodal, behavioral, hands-on coding, classical NLP, cloud AI platforms, frameworks), filterable by role and experience level, with model answers, key points, follow-ups and difficulty. Filter by topic, difficulty or company. Each question links to the public interview reports it was drawn from; questions without a company source are marked "Commonly asked".
-- **Mock interview**: timed questions, optional voice dictation, key-point checklist and self-rating.
-- **Flashcards**: spaced repetition (Leitner boxes).
-- **Quiz**: 298 multiple-choice questions with explanations.
-- **System design**: 43 Gen AI case studies (requirements, architecture, deep dives, metrics, pitfalls).
-- **Company guides**: interview process and focus areas from public reports (Infosys, Accenture, Deloitte, Capgemini, EY, LTIMindtree, Fractal, KPMG, Techolution, Cognizant, OpenAI, NVIDIA, Qualcomm).
-- **ATS resume checker**: paste or upload (PDF/DOCX/TXT) your resume and a job description to get a match score, missing skills and tips. Runs fully in your browser.
-- **STAR story builder**, **study plan generator**, **cheat sheet** and a **sources** page.
+- **Learning path**: 19 topic lessons, in order. For each topic you learn the concept first (teaching-style explanation, diagram, how to approach questions on it, common mistakes, a checklist), then read that topic's interview questions, then take a quiz on it.
+- **Question bank**: 1,049 questions across 19 topics, filterable by topic, difficulty, company, role (GenAI engineer, LLM/ML engineer, architect, data scientist, MLOps, research, prompt/AI product) and experience level (fresher to 6+ years). Every question has an answer written the way you would say it in the interview, plus detailed notes, key points and likely follow-ups. Each question links to the public interview reports it was drawn from; questions without a company source are marked "Commonly asked".
+- **Interview round guides**: 14 guides (recruiter screen, ML/LLM fundamentals, coding, RAG and agents deep dives, system design, project deep dive, behavioral, HR and negotiation and more), each with what to say first and next, a worked example, and do's and don'ts. Includes a 2/4/8-week prep plan.
+- **System design**: 43 Gen AI case studies, each with an architecture diagram, a step-by-step walkthrough of what to say, trade-offs and follow-ups, plus requirements, architecture, metrics and pitfalls.
+- **Mock interview**: timed questions by topic, company, role and level, with optional voice dictation and a key-point checklist.
+- **Quiz**: 298 multiple-choice questions with explanations, per topic or mixed. **Flashcards** with spaced repetition.
+- **Company guides**: 78 companies worldwide (Indian IT services and consulting, product companies, big tech, AI labs), with process and focus areas from public reports.
+- **Portfolio projects**: 36 projects by role and level, each with what it proves, build order, stack, stretch goals, how to talk about it and a resume line.
+- **ATS resume checker**, **STAR story builder**, **study plan generator**, **cheat sheet** and a **sources** page (294 sources).
 
 Progress is saved in your browser (localStorage); export/import it as JSON from the header.
 

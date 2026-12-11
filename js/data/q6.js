@@ -10,7 +10,7 @@ window.QB.push(
   k:["Memory-bound, not compute-bound","Tiling in SRAM","Online softmax","Exact, O(n) memory"],
   f:[], s:["AEI_100","GH_AMIT"] },
 { t:"tok", d:"M", q:"How are out-of-vocabulary (OOV) words handled?",
-  a:"- **Word-level** models map unknown words to an `<UNK>` token, losing information.\n- **Subword tokenizers** (BPE, WordPiece, Unigram) split unknown words into known pieces: \"Jainamify\" → `Jain` + `am` + `ify`. WordPiece marks continuation pieces with `##`.\n- **Byte-level BPE** falls back to raw bytes, so there is never a true OOV: emojis, typos and any script still encode.\n- FastText handles OOV in static embeddings by summing character n-gram vectors.\nCost: rare words and non-Latin scripts take more tokens.",
+  a:"- **Word-level** models map unknown words to an `<UNK>` token, losing information.\n- **Subword tokenizers** (BPE, WordPiece, Unigram) split unknown words into known pieces: \"Tokenizerify\" → `Token` + `izer` + `ify`. WordPiece marks continuation pieces with `##`.\n- **Byte-level BPE** falls back to raw bytes, so there is never a true OOV: emojis, typos and any script still encode.\n- FastText handles OOV in static embeddings by summing character n-gram vectors.\nCost: rare words and non-Latin scripts take more tokens.",
   k:["UNK in word-level","Subword splitting","Byte fallback","Token cost"],
   f:[], s:["IQ_DEL"] },
 { t:"tok", d:"M", q:"What is the difference between contextual and static word embeddings?",

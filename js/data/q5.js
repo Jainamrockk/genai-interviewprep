@@ -107,7 +107,7 @@ window.QB.push(
 
 // ───────────── Behavioral & HR ─────────────
 { t:"behavioral", d:"E", q:"Tell me about yourself.",
-  a:"Use a 60–90 second **present → past → future** structure:\n- **Present:** current role and the GenAI work you own (e.g. \"I'm a Generative AI Engineer at In Time Tec, building RAG and agent systems…\"), with one measurable result.\n- **Past:** how you got here: education, earlier projects, key skills.\n- **Future:** why this role and company fit what you want to do next.\nKeep it relevant to the job description; end on something that invites a question about your best project.",
+  a:"Use a 60–90 second **present → past → future** structure:\n- **Present:** current role and the GenAI work you own (e.g. \"I'm a Generative AI Engineer at [your company], building RAG and agent systems…\"), with one measurable result.\n- **Past:** how you got here: education, earlier projects, key skills.\n- **Future:** why this role and company fit what you want to do next.\nKeep it relevant to the job description; end on something that invites a question about your best project.",
   k:["Present-past-future","One metric","Tailored to the role","Hook to your project"],
   f:[], s:["GD_SEARCH","GD_INFY_25"] },
 { t:"behavioral", d:"M", q:"Walk me through your latest GenAI project. Why did you make the design choices you made?",
