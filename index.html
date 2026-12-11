@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenAI Interview Prep · questions companies actually ask</title>
+  <meta name="claude:search" content="A study app for Generative AI and LLM engineer interviews. Browse a question bank by topic and company, practise timed mock interviews, flashcards and quizzes, read system design cases and company interview guides, and check a resume against a job description with an ATS-style score. Dark app layout with a side menu.">
+  <meta name="description" content="Gen AI / LLM engineer interview preparation: real company-reported questions with model answers, mock interviews, ATS resume checker, system design, flashcards, quiz and study plan.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <button id="menu" class="icon only-mobile" aria-label="Menu">☰</button>
+    <a class="brand" href="#/"><span>🧠</span> GenAI<b>Prep</b></a>
+    <div class="row gap">
+      <label class="icon" title="Import progress">⤓<input type="file" id="import" accept=".json" hidden></label>
+      <button class="icon" id="export" title="Export progress">⤒</button>
+      <button class="icon" id="theme" title="Toggle theme">☀️</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="nav">
+      <a href="#/">🏠 Dashboard</a>
+      <a href="#/questions">📚 Question bank</a>
+      <a href="#/mock">🎙️ Mock interview</a>
+      <a href="#/flashcards">🗂️ Flashcards</a>
+      <a href="#/quiz">✅ Quiz</a>
+      <a href="#/system-design">🏗️ System design</a>
+      <a href="#/companies">🏢 Company prep</a>
+      <a href="#/ats">📄 ATS checker</a>
+      <a href="#/star">⭐ STAR stories</a>
+      <a href="#/plan">🗓️ Study plan</a>
+      <a href="#/cheatsheet">📐 Cheat sheet</a>
+      <a href="#/sources">🔗 Sources</a>
+      <p class="navfoot">Tip: press <kbd>/</kbd> to search questions. Progress is saved in this browser; use ⤒ to export it.</p>
+    </nav>
+    <main id="app"></main>
+  </div>
+  <div id="toast"></div>
+  <script src="js/data/sources.js"></script>
+  <script src="js/data/q1.js"></script>
+  <script src="js/data/q2.js"></script>
+  <script src="js/data/q3.js"></script>
+  <script src="js/data/q4.js"></script>
+  <script src="js/data/q5.js"></script>
+  <script src="js/data/q6.js"></script>
+  <script src="js/data/extras.js"></script>
+  <script src="js/ats.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
