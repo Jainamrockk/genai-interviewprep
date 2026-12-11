@@ -1,0 +1,32 @@
+company boards: 1702 jobs in 29s
+Remotive: 0 
+Remote OK: 3 
+Jobicy: 111 
+Himalayas: 134 
+Arbeitnow: 69 
+The Muse: 0 
+Hacker News: 37 
+Adzuna: 0 optional: needs a free key (not set)
+Jooble: 0 optional: needs a free key (not set)
+wrote 1270 jobs from 93 sources in 58s
+Exception ignored while finalizing file <http.client.HTTPResponse object at 0x73ab7c637be0>:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/http/client.py", line 437, in close
+    super().close() # set "closed" flag
+  File "/usr/lib/python3.14/http/client.py", line 450, in flush
+    self.fp.flush()
+ValueError: I/O operation on closed file.
+Exception ignored while finalizing file <http.client.HTTPResponse object at 0x73ab7c636230>:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/http/client.py", line 437, in close
+    super().close() # set "closed" flag
+  File "/usr/lib/python3.14/http/client.py", line 450, in flush
+    self.fp.flush()
+ValueError: I/O operation on closed file.
+Exception ignored while finalizing file <http.client.HTTPResponse object at 0x73ab7c6b5db0>:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/http/client.py", line 437, in close
+    super().close() # set "closed" flag
+  File "/usr/lib/python3.14/http/client.py", line 450, in flush
+    self.fp.flush()
+ValueError: I/O operation on closed file.
