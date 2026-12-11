@@ -714,6 +714,7 @@ BOARDS_SRC = [
 
 # ───────────────────────── main ─────────────────────────
 def main():
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     try:
         prev = json.load(open(OUT))
     except Exception:

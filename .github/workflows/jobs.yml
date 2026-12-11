@@ -23,18 +23,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch jobs
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           JOOBLE_KEY: ${{ secrets.JOOBLE_KEY }}
-        run: python3 scripts/fetch_jobs.py
+        run: |
+          mkdir -p data
+          set -o pipefail
+          python3 -u scripts/fetch_jobs.py 2>&1 | tee data/jobs-log.txt
       - name: Commit updated jobs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/ats-boards.json
+          git add data/jobs.json data/ats-boards.json data/jobs-log.txt
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Refresh Gen AI jobs ($(date -u +'%Y-%m-%d %H:%M') UTC)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
