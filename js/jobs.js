@@ -14,12 +14,22 @@
   try { ST = Object.assign({ saved: {}, applied: {}, lastVisit: null, prevVisit: null, f: {} }, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { ST = { saved: {}, applied: {}, lastVisit: null, prevVisit: null, f: {} }; }
   const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
 
+  // Same-site copy first (GitHub Pages republishes it after every refresh); the raw GitHub copy is a fallback.
+  // Each request gives up after 20 seconds, so a blocked or slow host can't leave the page stuck on "Loading".
+  function getJSON(url, ms) {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const t = setTimeout(() => ctl && ctl.abort(), ms);
+    return fetch(url, ctl ? { signal: ctl.signal, cache: "no-cache" } : { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(d => { if (!d || !Array.isArray(d.jobs) || !d.jobs.length) throw new Error("empty"); return d; })
+      .finally(() => clearTimeout(t));
+  }
   function load() {
     if (DATA) return Promise.resolve(DATA);
     if (loading) return loading;
     const bust = "?t=" + Math.floor(Date.now() / 3e5);
-    loading = fetch(RAW + bust).then(r => { if (!r.ok) throw 0; return r.json(); })
-      .catch(() => fetch(LOCAL + bust).then(r => { if (!r.ok) throw 0; return r.json(); }))
+    loading = getJSON(LOCAL + bust, 20000)
+      .catch(() => getJSON(RAW + bust, 20000))
       .then(d => (DATA = d))
       .finally(() => { loading = null; });
     return loading;
@@ -87,11 +97,15 @@
     if (!ST.lastVisit || Date.now() - new Date(ST.lastVisit) > 30 * 60e3) { ST.prevVisit = ST.lastVisit; }
     ST.lastVisit = new Date().toISOString(); save();
     app.innerHTML = `<div class="row between wrap"><h1>Gen AI jobs worldwide</h1><span class="muted small" id="jmeta">Loading jobs…</span></div>
-      <p class="muted">Gen AI, LLM and ML engineering openings collected from company career pages and public job boards, refreshed every 6 hours. Apply links open the original posting. LinkedIn, Naukri and similar sites don't allow automated collection, so use the ready-made searches at the bottom for those.</p>
+      <p class="muted">Gen AI, LLM and ML engineering openings collected from company career pages and public job boards, refreshed every 3 hours. Apply links open the original posting. LinkedIn, Naukri and similar sites don't allow automated collection, so use the ready-made searches at the bottom for those.</p>
       <div id="jbody"><div class="card empty">Loading jobs…</div></div>`;
-    load().then(d => draw(app, d, params)).catch(() => {
-      app.querySelector("#jbody").innerHTML = `<div class="card empty">The jobs list couldn't load just now. The first refresh may still be running; try again in a few minutes.</div>`;
+    load().then(d => {
+      try { draw(app, d, params); }
+      catch (e) { ST.f = {}; save(); draw(app, d, {}); }   // a stale saved filter should never blank the page
+    }).catch(() => {
+      app.querySelector("#jbody").innerHTML = `<div class="card empty">The jobs list couldn't load just now. Check your connection and try again.<div class="row center" style="margin-top:12px"><button class="btn" id="jretry">Try again</button></div></div>`;
       app.querySelector("#jmeta").textContent = "";
+      app.querySelector("#jretry").onclick = () => window.renderJobs(app, params);
       drawLinks(app.querySelector("#jbody"), "Generative AI Engineer", "");
     });
   };
@@ -201,8 +215,10 @@
       </article>`;
     }
     function paint() {
-      $("#jcount").textContent = `${list.length.toLocaleString()} of ${jobs.length.toLocaleString()} jobs`;
-      $("#jlist").innerHTML = list.slice(0, shown).map(card).join("") || `<div class="card empty">No jobs match these filters. Try a wider date range or fewer filters.</div>`;
+      const on = ["q","region","country","wp","role","level","days","src","company","only"].filter(k => f[k]).length;
+      $("#jcount").textContent = `${list.length.toLocaleString()} of ${jobs.length.toLocaleString()} jobs` + (on ? ` · ${on} filter${on > 1 ? "s" : ""} on` : "");
+      $("#jlist").innerHTML = list.slice(0, shown).map(card).join("") || `<div class="card empty">No jobs match these filters.<div class="row center" style="margin-top:12px"><button class="btn" id="jclear2">Clear filters and show all ${jobs.length.toLocaleString()} jobs</button></div></div>`;
+      const c2 = $("#jclear2"); if (c2) c2.onclick = () => $("#jreset").click();
       moreBtn();
       bind($("#jlist"));
     }
@@ -237,7 +253,7 @@
     const boardsInfo = (d.sources || []).filter(s => s.kind === "board");
     const comp = (d.sources || []).filter(s => s.kind === "company" && s.count);
     src.innerHTML = `<h3>Where these jobs come from</h3>
-      <p class="muted small">Refreshed automatically every 6 hours. Postings older than ${d.max_age_days || 120} days and duplicates are dropped; when a job appears on several sites, the company's own page is kept.</p>
+      <p class="muted small">Refreshed automatically every 3 hours. Postings older than ${d.max_age_days || 120} days and duplicates are dropped; when a job appears on several sites, the company's own page is kept.</p>
       <h4>Job boards</h4><div class="row gap wrap">${boardsInfo.map(s => `<a class="chip ${s.count ? "chip-co" : "chip-muted"}" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener" title="${esc(s.error || "")}">${esc(s.name)} · ${s.count}</a>`).join("")}</div>
       <h4>Company career pages (${comp.length} with openings)</h4><div class="row gap wrap">${comp.map(s => `<span class="chip">${esc(s.name)} · ${s.count}</span>`).join("")}</div>
       <p class="muted small">Job listings belong to their original sites: Remotive, Remote OK, Jobicy, Himalayas, Arbeitnow, The Muse and Hacker News, linked above, and each company's own careers page.</p>`;
