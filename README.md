@@ -11,6 +11,7 @@ A free, no-login web app for preparing for Generative AI / LLM engineer intervie
 - **Quiz**: 298 multiple-choice questions with explanations, per topic or mixed. **Flashcards** with spaced repetition.
 - **Company guides**: 78 companies worldwide (Indian IT services and consulting, product companies, big tech, AI labs), with process and focus areas from public reports.
 - **Portfolio projects**: 36 projects by role and level, each with what it proves, build order, stack, stretch goals, how to talk about it and a resume line.
+- **Gen AI jobs**: Gen AI, LLM and ML engineering openings worldwide, collected every 6 hours by a GitHub Action from company career pages (Greenhouse, Lever, Ashby, Workable and Recruitee boards of 170+ AI labs, big tech and Indian product companies) and public job boards (Remotive, Remote OK, Jobicy, Himalayas, Arbeitnow, The Muse, Hacker News "Who is hiring"). Filter by region, country, remote, role type, experience, date posted, source and company; save jobs and mark the ones you applied to. For LinkedIn, Naukri, Indeed and company sites that don't allow automated collection, the page opens their own searches with your keywords.
 - **ATS resume checker**, **STAR story builder**, **study plan generator**, **cheat sheet** and a **sources** page (294 sources).
 
 Progress is saved in your browser (localStorage); export/import it as JSON from the header.
@@ -20,3 +21,6 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Notes
 Company attributions come only from public interview reports (Glassdoor, Interview Query, Dataford, Reddit, Blind, PracHub and others); see the Sources page. Interview processes change, so treat them as a guide.
+
+## Jobs refresh
+`scripts/fetch_jobs.py` (Python standard library only) writes `data/jobs.json`; `.github/workflows/jobs.yml` runs it every 6 hours and commits the result. Edit `scripts/jobs_config.json` to add companies. Optional extra coverage: add free keys from Adzuna (`ADZUNA_APP_ID`, `ADZUNA_APP_KEY`) or Jooble (`JOOBLE_KEY`) as repository secrets.

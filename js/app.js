@@ -147,7 +147,7 @@
     </div>
     <h2 class="section-title">Tools</h2>
     <div class="grid tools">
-      ${[["#/learn","🧭","Learning path",(window.LESSONS || []).length+" topic lessons, each ending in a quiz"],["#/rounds","🗣️","Interview rounds",(window.ROUNDS || []).length+" guides: what to say first, then next"],["#/projects","🛠️","Portfolio projects",(window.PROJECTS || []).length+" projects by role and level"],["#/mock","🎙️","Mock interview","Timed questions, voice or typed answers, key-point scoring"],["#/quiz","✅","Quick quiz",MCQS.length+" MCQs with explanations"],["#/flashcards","🗂️","Flashcards","Spaced repetition so you revise what you forget"],["#/system-design","🏗️","System design",SYSDESIGN.length + " design cases with diagrams and walkthroughs"],["#/companies","🏢","Company prep","Round structure and reported questions"],["#/ats","📄","ATS checker","Resume vs job description score and fixes"],["#/star","⭐","STAR stories","Build and rehearse behavioral answers"],["#/plan","🗓️","Study plan","Day-by-day plan to your interview date"],["#/cheatsheet","📐","Cheat sheet","Formulas, memory math, tools"]]
+      ${[["#/jobs","💼","Gen AI jobs","Openings worldwide, refreshed every 6 hours, with filters"],["#/learn","🧭","Learning path",(window.LESSONS || []).length+" topic lessons, each ending in a quiz"],["#/rounds","🗣️","Interview rounds",(window.ROUNDS || []).length+" guides: what to say first, then next"],["#/projects","🛠️","Portfolio projects",(window.PROJECTS || []).length+" projects by role and level"],["#/mock","🎙️","Mock interview","Timed questions, voice or typed answers, key-point scoring"],["#/quiz","✅","Quick quiz",MCQS.length+" MCQs with explanations"],["#/flashcards","🗂️","Flashcards","Spaced repetition so you revise what you forget"],["#/system-design","🏗️","System design",SYSDESIGN.length + " design cases with diagrams and walkthroughs"],["#/companies","🏢","Company prep","Round structure and reported questions"],["#/ats","📄","ATS checker","Resume vs job description score and fixes"],["#/star","⭐","STAR stories","Build and rehearse behavioral answers"],["#/plan","🗓️","Study plan","Day-by-day plan to your interview date"],["#/cheatsheet","📐","Cheat sheet","Formulas, memory math, tools"]]
         .map(([h, i, n, d]) => `<a class="card tool" href="${h}"><span class="ticon">${i}</span><div><div class="tname">${n}</div><div class="muted small">${d}</div></div></a>`).join("")}
     </div>`;
   };
@@ -712,6 +712,9 @@
     $$("#pr, #px").forEach(el => el.onchange = () => { S.role = $("#pr").value; S.lvl = $("#px").value; save(); render(); }); render();
   };
 
+
+  // ───────── jobs (js/jobs.js) ─────────
+  routes["/jobs"] = (p) => { if (window.renderJobs) window.renderJobs(app, p); else app.innerHTML = `<div class="card empty">The jobs page didn't load. Refresh the page.</div>`; };
 
   // ───────── settings: theme, export/import ─────────
   function applyTheme() { const t = S.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); document.documentElement.dataset.theme = t; $("#theme").textContent = t === "dark" ? "☀️" : "🌙"; }
