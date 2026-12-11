@@ -98,5 +98,5 @@ table{width:100%;border-collapse:collapse}td{padding:7px 6px;border-bottom:1px s
 .dg-n rect{fill:var(--card2);stroke:var(--line);stroke-width:1.5}.dg-n text{fill:var(--text);font-size:12.5px;font-weight:600}
 .dg-user rect{stroke:var(--acc2)}.dg-edge rect{stroke:#a78bfa}.dg-app rect{stroke:var(--acc)}.dg-ai rect{stroke:#f472b6}.dg-data rect{stroke:var(--ok)}.dg-ops rect{stroke:var(--warn)}
 .dg-e{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.75}.dg-ah{fill:var(--muted)}
-.dg-el{fill:var(--acc2);font-size:10.5px;paint-order:stroke;stroke:var(--bg2);stroke-width:4px;stroke-linejoin:round}
+.dg-el{fill:var(--acc2);font-size:10px;paint-order:stroke;stroke:var(--bg2);stroke-width:4px;stroke-linejoin:round}
 @media (max-width:820px){.toc ol{columns:1}}

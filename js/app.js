@@ -559,7 +559,7 @@
   function diagram(spec) {
     if (!spec || !spec.nodes || !spec.nodes.length) return "";
     const lanes = LANES.filter(([k]) => spec.nodes.some(n => n.lane === k));
-    const colW = 200, boxW = 168, boxH = 48, gapY = 22, top = 44, padX = 16;
+    const colW = 250, boxW = 170, boxH = 52, gapY = 26, top = 44, padX = 16, gapX = colW - boxW; const lab = {};
     const pos = {}; let maxRows = 0;
     lanes.forEach(([k], ci) => { const ns = spec.nodes.filter(n => n.lane === k); maxRows = Math.max(maxRows, ns.length);
       ns.forEach((n, ri) => { pos[n.id] = { x: padX + ci * colW, y: top + ri * (boxH + gapY), ci }; }); });
@@ -573,7 +573,11 @@
       else if (a.ci > b.ci) { x1 = a.x; y1 = a.y + boxH / 2 + 8; x2 = b.x + boxW; y2 = b.y + boxH / 2 + 8; const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1 + 30} ${mx},${y2 + 30} ${x2},${y2}`; }
       else { const down = b.y > a.y; x1 = a.x + boxW / 2; y1 = down ? a.y + boxH : a.y; x2 = b.x + boxW / 2; y2 = down ? b.y : b.y + boxH; if (Math.abs(b.y - a.y) > boxH + gapY + 1) { x1 = x2 = a.x + boxW - 14; } d = `M${x1},${y1} L${x2},${y2}`; }
       edges += `<path class="dg-e" d="${d}" marker-end="url(#dgarrow)"/>`;
-      if (e.label) labels += `<text class="dg-el" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 5}" text-anchor="middle">${escH(e.label)}</text>`;
+      if (e.label) { const n = lab[e.to] = (lab[e.to] || 0) + 1; let lx, ly, an = "middle";
+        if (a.ci < b.ci) { lx = b.x - gapX / 2; ly = b.y + boxH / 2 - 8 - (n - 1) * 13; }
+        else if (a.ci > b.ci) { lx = b.x + boxW + gapX / 2; ly = b.y + boxH / 2 + 26 + (n - 1) * 13; }
+        else { lx = x1 + 6; ly = (y1 + y2) / 2 + 4; an = "start"; }
+        labels += `<text class="dg-el" x="${lx}" y="${ly}" text-anchor="${an}">${escH(e.label)}</text>`; }
     });
     const heads = lanes.map(([k, name], ci) => `<text class="dg-lane" x="${padX + ci * colW + boxW / 2}" y="20" text-anchor="middle">${name}</text>`).join("");
     const boxes = spec.nodes.map(n => { const p = pos[n.id], ls = wrap(n.label);
@@ -630,7 +634,7 @@
     if (step === "1") {
       if (!L) { w.innerHTML = `<div class="card">This topic has no lesson yet. Go to the interview questions.</div>`; return; }
       w.innerHTML = `<div class="card lesson"><div class="muted small">About ${L.minutes} minutes</div>${md(L.intro)}</div>
-        <div class="card toc"><b>In this lesson</b><ol>${L.sections.map((s, i) => `<li><a href="#/learn?t=${t}" data-sec="${i}">${escH(s.h)}</a></li>`).join("")}</ol></div>
+        <div class="card toc"><b>In this lesson</b><ol>${L.sections.map((s, i) => `<li><a href="#/learn?t=${t}" data-sec="${i}">${escH(s.h.replace(/^\d+\.\s*/, ""))}</a></li>`).join("")}</ol></div>
         ${L.sections.map((s, i) => `<section class="card lesson" id="sec${i}"><h2>${escH(s.h)}</h2>${md(s.md)}</section>${i === 1 && L.diagram ? `<div class="card">${diagram(L.diagram)}</div>` : ""}`).join("")}
         ${L.approach && L.approach.length ? `<div class="card tip"><h2>How to answer questions on this in the interview</h2><ol>${L.approach.map(x => `<li>${md(x).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ol></div>` : ""}
         ${L.mistakes && L.mistakes.length ? `<div class="card warnbox"><h2>Common mistakes</h2><ul>${L.mistakes.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div>` : ""}
