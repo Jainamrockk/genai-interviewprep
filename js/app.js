@@ -7,7 +7,31 @@
 
   // ───────── data prep ─────────
   const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return "q" + h.toString(36); };
-  const QB = (window.QB || []).map(q => ({ ...q, id: hash(q.q) }));
+  // Roles and experience levels. Questions without explicit tags get them from topic and difficulty.
+  const ROLES = { genai: "GenAI / AI Engineer", mle: "LLM / ML Engineer", arch: "AI / Solutions Architect", ds: "Data Scientist", ops: "MLOps / LLMOps", research: "AI Research / Applied Scientist", prompt: "Prompt Engineer / AI Product" };
+  const LEVELS = { fresher: "Fresher / intern", jr: "1–3 years", mid: "3–6 years", sr: "6+ years / lead" };
+  const TOPIC_ROLES = { llm: ["genai","mle","research","ds"], tok: ["genai","mle","ds","research"], prompt: ["genai","prompt"], rag: ["genai","mle","arch"], vdb: ["genai","mle","arch"],
+    ft: ["mle","research","genai","ds"], agents: ["genai","arch","prompt"], eval: ["genai","mle","prompt","ds"], infer: ["mle","ops","arch"], ops: ["ops","genai","arch"],
+    safety: ["genai","arch","prompt"], ml: ["ds","mle","research"], python: ["genai","mle","ds"], multimodal: ["genai","research","mle"], behavioral: Object.keys(ROLES),
+    coding: ["genai","mle","ds","research"], nlp: ["ds","mle","research"], cloud: ["genai","ops","arch"], frameworks: ["genai","arch","prompt"] };
+  const DIFF_LEVELS = { E: ["fresher","jr"], M: ["jr","mid"], H: ["mid","sr"] };
+  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const seenQ = new Set();
+  const QB = (window.QB || []).filter(q => { const k = norm(q.q); if (seenQ.has(k)) return false; seenQ.add(k); return true; })
+    .map(q => ({ ...q, id: hash(q.q), r: (q.r && q.r.length) ? q.r : (TOPIC_ROLES[q.t] || ["genai"]), x: (q.x && q.x.length) ? q.x : DIFF_LEVELS[q.d] || ["jr","mid"] }));
+  // Merge company guides that share a name (reports gathered from different sites).
+  (() => { const by = {}; const out = [];
+    for (const c of window.COMPANIES || []) { const k = c.name.toLowerCase(); if (!by[k]) { by[k] = { ...c, src: [...(c.src || [])], rounds: [...(c.rounds || [])], tips: [...(c.tips || [])] }; out.push(by[k]); }
+      else { const m = by[k]; m.src.push(...(c.src || []).filter(x => !m.src.includes(x))); m.rounds.push(...(c.rounds || [])); m.tips.push(...(c.tips || [])); if (c.role && !m.role.includes(c.role)) m.role += ', ' + c.role; } }
+    window.COMPANIES = out; })();
+  const COMPANIES = window.COMPANIES;
+  const seenM = new Set();
+  const MCQS = (window.MCQ || []).filter(m => { const k = norm(m[1]); if (seenM.has(k)) return false; seenM.add(k); return true; });
+  const mcqRoles = m => TOPIC_ROLES[m[0]] || ["genai"];
+  const mcqLevels = m => DIFF_LEVELS[m[5] || "M"];
+  const roleSel = (id, v = "") => `<select id="${id}"><option value="">Any role</option>${Object.entries(ROLES).map(([k, n]) => `<option value="${k}" ${v === k ? "selected" : ""}>${n}</option>`).join("")}</select>`;
+  const levelSel = (id, v = "") => `<select id="${id}"><option value="">Any experience</option>${Object.entries(LEVELS).map(([k, n]) => `<option value="${k}" ${v === k ? "selected" : ""}>${n}</option>`).join("")}</select>`;
+  const fitsRL = (q, r, x) => (!r || q.r.includes(r)) && (!x || q.x.includes(x));
   const QBY = Object.fromEntries(QB.map(q => [q.id, q]));
   const TOP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
   const SRC = window.SOURCES;
@@ -121,14 +145,15 @@
     </div>
     <h2 class="section-title">Tools</h2>
     <div class="grid tools">
-      ${[["#/mock","🎙️","Mock interview","Timed questions, voice or typed answers, key-point scoring"],["#/quiz","✅","Quick quiz",MCQ.length+" MCQs with explanations"],["#/flashcards","🗂️","Flashcards","Spaced repetition so you revise what you forget"],["#/system-design","🏗️","System design","8 GenAI design cases with a framework"],["#/companies","🏢","Company prep","Round structure and reported questions"],["#/ats","📄","ATS checker","Resume vs job description score and fixes"],["#/star","⭐","STAR stories","Build and rehearse behavioral answers"],["#/plan","🗓️","Study plan","Day-by-day plan to your interview date"],["#/cheatsheet","📐","Cheat sheet","Formulas, memory math, tools"]]
+      ${[["#/mock","🎙️","Mock interview","Timed questions, voice or typed answers, key-point scoring"],["#/quiz","✅","Quick quiz",MCQS.length+" MCQs with explanations"],["#/flashcards","🗂️","Flashcards","Spaced repetition so you revise what you forget"],["#/system-design","🏗️","System design",SYSDESIGN.length + " GenAI design cases with a framework"],["#/companies","🏢","Company prep","Round structure and reported questions"],["#/ats","📄","ATS checker","Resume vs job description score and fixes"],["#/star","⭐","STAR stories","Build and rehearse behavioral answers"],["#/plan","🗓️","Study plan","Day-by-day plan to your interview date"],["#/cheatsheet","📐","Cheat sheet","Formulas, memory math, tools"]]
         .map(([h, i, n, d]) => `<a class="card tool" href="${h}"><span class="ticon">${i}</span><div><div class="tname">${n}</div><div class="muted small">${d}</div></div></a>`).join("")}
     </div>`;
   };
 
   // ───────── question bank ─────────
   routes["/questions"] = (p) => {
-    const f = { topic: p.topic || "", diff: "", company: p.company || "", status: "", q: p.q || "" , bm: false};
+    const f = { topic: p.topic || "", diff: "", company: p.company || "", status: "", q: p.q || "" , bm: false, role: p.role || S.role || "", lvl: p.lvl || S.lvl || "" };
+    let shown = 40, list = [];
     app.innerHTML = `
       <div class="row between wrap"><h1>Question bank</h1><span class="muted" id="qcount"></span></div>
       <div class="filters card">
@@ -136,24 +161,34 @@
         <select id="ft"><option value="">All topics</option>${TOPICS.map(t => `<option value="${t.id}" ${f.topic === t.id ? "selected" : ""}>${t.icon} ${t.name}</option>`).join("")}</select>
         <select id="fd"><option value="">Any difficulty</option><option value="E">Easy</option><option value="M">Medium</option><option value="H">Hard</option></select>
         <select id="fc"><option value="">Any company</option><option value="__any">Reported by a company</option>${allCompanies.map(c => `<option ${f.company === c ? "selected" : ""}>${escH(c)}</option>`).join("")}</select>
+        ${roleSel("fr", f.role)}${levelSel("fx", f.lvl)}
         <select id="fs"><option value="">Any status</option><option value="new">Not started</option><option value="review">To revise</option><option value="known">Mastered</option></select>
         <label class="check"><input type="checkbox" id="fb"> Bookmarked</label>
+        <label class="check"><input type="checkbox" id="fo" ${S.openAns !== false ? "checked" : ""}> Show answers</label>
       </div>
       <p class="muted small">Company chips link to the interview report each question came from. "Commonly asked" means it shows up across public question lists but no company-specific report was found.</p>
-      <div id="qlist"></div>`;
+      <div id="qlist"></div><div class="center" id="qmore"></div>`;
     const render = () => {
       f.q = $("#fq").value.trim().toLowerCase(); f.topic = $("#ft").value; f.diff = $("#fd").value; f.company = $("#fc").value; f.status = $("#fs").value; f.bm = $("#fb").checked;
-      const list = QB.filter(q => (!f.topic || q.t === f.topic) && (!f.diff || q.d === f.diff) && (!f.status || statusOf(q.id) === f.status) && (!f.bm || S.bookmarks[q.id])
+      f.role = $("#fr").value; f.lvl = $("#fx").value; S.role = f.role; S.lvl = f.lvl; S.openAns = $("#fo").checked; save(); shown = 40;
+      list = QB.filter(q => (!f.topic || q.t === f.topic) && (!f.diff || q.d === f.diff) && (!f.status || statusOf(q.id) === f.status) && (!f.bm || S.bookmarks[q.id]) && fitsRL(q, f.role, f.lvl)
         && (!f.company || (f.company === "__any" ? (q.s || []).some(companyOf) : (q.s || []).some(k => companyOf(k) === f.company)))
         && (!f.q || (q.q + " " + q.a + " " + (q.k || []).join(" ")).toLowerCase().includes(f.q)));
       $("#qcount").textContent = `${list.length} of ${QB.length}`;
-      $("#qlist").innerHTML = list.length ? list.map(qCard).join("") : `<div class="empty card">No questions match these filters.</div>`;
-      bindQ($("#qlist"));
+      $("#qlist").innerHTML = list.length ? "" : `<div class="empty card">No questions match these filters.</div>`;
+      more();
+    };
+    const more = () => {
+      const start = $$("#qlist article.q").length, chunk = list.slice(start, shown);
+      const tmp = document.createElement("div"); tmp.innerHTML = chunk.map(q => qCard(q, S.openAns !== false)).join("");
+      bindQ(tmp); while (tmp.firstChild) $("#qlist").appendChild(tmp.firstChild);
+      $("#qmore").innerHTML = list.length > shown ? `<button class="btn" id="qm">Show ${Math.min(40, list.length - shown)} more (${list.length - shown} left)</button>` : "";
+      if ($("#qm")) $("#qm").onclick = () => { shown += 40; more(); };
     };
     $$(".filters input, .filters select").forEach(el => el.addEventListener("input", render));
     render();
   };
-  function qCard(q) {
+  function qCard(q, open) {
     const st = statusOf(q.id);
     return `<article class="card q" data-id="${q.id}">
       <div class="qhead">
@@ -161,8 +196,8 @@
         <button class="icon bm ${S.bookmarks[q.id] ? "on" : ""}" title="Bookmark" aria-label="Bookmark">★</button>
       </div>
       <h3 class="qtext">${escH(q.q)}</h3>
-      <div class="row gap wrap">${srcChips(q.s)}</div>
-      <details><summary>Model answer</summary>
+      <div class="row gap wrap">${srcChips(q.s)}<span class="chip chip-muted" title="Experience level">${q.x.map(x => LEVELS[x]).join(", ")}</span></div>
+      <details ${open ? "open" : ""}><summary>Model answer</summary>
         <div class="answer">${md(q.a)}</div>
         ${q.k && q.k.length ? `<div class="kp"><b>What interviewers listen for</b><ul>${q.k.map(k => `<li>${escH(k)}</li>`).join("")}</ul></div>` : ""}
         ${q.f && q.f.length ? `<div class="kp follow"><b>Likely follow-ups</b><ul>${q.f.map(k => `<li>${escH(k)}</li>`).join("")}</ul></div>` : ""}
@@ -221,14 +256,16 @@
   routes["/quiz"] = () => {
     app.innerHTML = `<h1>Quick quiz</h1>
       <div class="card row gap wrap">
-        <select id="qzt"><option value="">All topics</option>${TOPICS.filter(t => MCQ.some(m => m[0] === t.id)).map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join("")}</select>
+        <select id="qzt"><option value="">All topics</option>${TOPICS.filter(t => MCQS.some(m => m[0] === t.id)).map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join("")}</select>
+        ${roleSel("qzr", S.role || "")}${levelSel("qzx", S.lvl || "")}
         <select id="qzn"><option>10</option><option>15</option><option>20</option></select>
         <button class="btn primary" id="qzgo">Start</button></div>
       <div id="qzw"></div>
       ${S.quiz.length ? `<h3>Recent results</h3><div class="hist">${S.quiz.slice(-8).reverse().map(r => `<span class="pill">${new Date(r.at).toLocaleDateString()} · ${r.topic ? TOP[r.topic].name : "All"} · <b>${r.score}%</b></span>`).join("")}</div>` : ""}`;
     $("#qzgo").onclick = () => {
-      const t = $("#qzt").value, n = +$("#qzn").value;
-      const pool = shuffle(MCQ.filter(m => !t || m[0] === t)).slice(0, n);
+      const t = $("#qzt").value, n = +$("#qzn").value, rr = $("#qzr").value, xx = $("#qzx").value;
+      let pool = shuffle(MCQS.filter(m => (!t || m[0] === t) && (!rr || mcqRoles(m).includes(rr)) && (!xx || mcqLevels(m).includes(xx)))).slice(0, n);
+      if (!pool.length) pool = shuffle(MCQS.filter(m => !t || m[0] === t)).slice(0, n);
       let i = 0, right = 0; const w = $("#qzw");
       const show = () => {
         if (i >= pool.length) { const sc = pct(right, pool.length); S.quiz.push({ at: Date.now(), topic: t, score: sc }); save(); touchStreak();
@@ -263,6 +300,8 @@
             ${COMPANIES.map((c, i) => `<option value="co${i}">${escH(c.name)}-style (from reported questions)</option>`).join("")}
             ${TOPICS.map(t => `<option value="t:${t.id}">Topic: ${t.name}</option>`).join("")}
           </select></label>
+          <label>Role${roleSel("mr", S.role || "")}</label>
+          <label>Experience${levelSel("mx", S.lvl || "")}</label>
           <label>Questions<select id="mn"><option>5</option><option selected>8</option><option>12</option></select></label>
           <label>Time per question<select id="mtime"><option value="90">1.5 min</option><option value="120" selected>2 min</option><option value="180">3 min</option><option value="300">5 min</option></select></label>
         </div>
@@ -272,15 +311,16 @@
       <div id="mw"></div>
       ${S.mock.length ? `<h3>Past mock interviews</h3><div class="hist">${S.mock.slice(-8).reverse().map(r => `<span class="pill">${new Date(r.at).toLocaleDateString()} · ${escH(r.style)} · <b>${r.score}%</b></span>`).join("")}</div>` : ""}`;
     $("#mgo").onclick = () => {
-      const style = $("#mstyle").value, n = +$("#mn").value, secs = +$("#mtime").value;
+      const style = $("#mstyle").value, n = +$("#mn").value, secs = +$("#mtime").value, rr = $("#mr").value, xx = $("#mx").value;
+      const QBF = QB.filter(q => fitsRL(q, rr, xx)).length >= n ? QB.filter(q => fitsRL(q, rr, xx)) : QB;
       let pool;
-      if (style === "mix") pool = shuffle(QB.filter(q => q.t !== "behavioral")).slice(0, n - 1).concat(shuffle(QB.filter(q => q.t === "behavioral")).slice(0, 1));
-      else if (style === "screen") pool = shuffle(QB.filter(q => q.d === "E" && q.t !== "behavioral")).slice(0, n);
-      else if (style === "deep") pool = shuffle(QB.filter(q => ["rag", "agents", "ops", "infer", "eval"].includes(q.t) && q.d !== "E")).slice(0, n);
-      else if (style === "behavioral") pool = shuffle(QB.filter(q => q.t === "behavioral")).slice(0, n);
-      else if (style.startsWith("t:")) pool = shuffle(QB.filter(q => q.t === style.slice(2))).slice(0, n);
-      else { const c = COMPANIES[+style.slice(2)]; const reported = QB.filter(q => (q.s || []).some(k => c.src.includes(k)));
-        pool = shuffle(reported).slice(0, n); if (pool.length < n) pool = pool.concat(shuffle(QB.filter(q => !pool.includes(q) && q.t !== "behavioral")).slice(0, n - pool.length)); }
+      if (style === "mix") pool = shuffle(QBF.filter(q => q.t !== "behavioral")).slice(0, n - 1).concat(shuffle(QBF.filter(q => q.t === "behavioral")).slice(0, 1));
+      else if (style === "screen") pool = shuffle(QBF.filter(q => q.d === "E" && q.t !== "behavioral")).slice(0, n);
+      else if (style === "deep") pool = shuffle(QBF.filter(q => ["rag", "agents", "ops", "infer", "eval"].includes(q.t) && q.d !== "E")).slice(0, n);
+      else if (style === "behavioral") pool = shuffle(QBF.filter(q => q.t === "behavioral")).slice(0, n);
+      else if (style.startsWith("t:")) pool = shuffle(QBF.filter(q => q.t === style.slice(2))).slice(0, n);
+      else { const c = COMPANIES[+style.slice(2)]; const reported = QBF.filter(q => (q.s || []).some(k => c.src.includes(k)));
+        pool = shuffle(reported).slice(0, n); if (pool.length < n) pool = pool.concat(shuffle(QBF.filter(q => !pool.includes(q) && q.t !== "behavioral")).slice(0, n - pool.length)); }
       const label = $("#mstyle").selectedOptions[0].textContent;
       $(".setup").style.display = "none";
       runMock(pool, secs, label, rec);

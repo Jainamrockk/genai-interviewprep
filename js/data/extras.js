@@ -14,7 +14,11 @@ window.TOPICS = [
   { id:"ml", name:"ML & DL Fundamentals", icon:"📈" },
   { id:"python", name:"Python & Coding", icon:"🐍" },
   { id:"multimodal", name:"Multimodal & GenAI Models", icon:"🖼️" },
-  { id:"behavioral", name:"Behavioral & HR", icon:"🤝" }
+  { id:"behavioral", name:"Behavioral & HR", icon:"🤝" },
+  { id:"coding", name:"Hands-on Coding", icon:"⌨️" },
+  { id:"nlp", name:"Classical NLP", icon:"📝" },
+  { id:"cloud", name:"Cloud AI Platforms", icon:"☁️" },
+  { id:"frameworks", name:"LangChain, LangGraph & Frameworks", icon:"🧩" }
 ];
 
 // Quiz: [topic, question, options, correct index, explanation]
