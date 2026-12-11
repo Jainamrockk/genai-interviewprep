@@ -75,7 +75,7 @@ STRONG = re.compile(r"(gen[\s\-]?ai\b|generative|\bllms?\b|large language|machin
                     r"\brag\b|retrieval|inference engineer|model (training|serving|evaluation)|post[\s\-]training|pre[\s\-]training|"
                     r"\brlhf\b|reinforcement learning|speech recognition|\basr\b|conversational ai|\bgpu\b.*engineer)", re.I)
 AI_WORD = re.compile(r"(\bai\b|artificial intelligence|\bgenai\b)", re.I)
-ENG_WORD = re.compile(r"(engineer|developer|scientist|architect|researcher|specialist|\blead\b|consultant|technical|forward[\s\-]deployed|"
+ENG_WORD = re.compile(r"(engineer|engineering|developer|scientist|architect|researcher|specialist|\bmts\b|member of technical staff|\bmle\b|\blead\b|consultant|technical|forward[\s\-]deployed|"
                       r"solutions?|programmer|\bsde\b|swe\b|platform|infrastructure|research|expert|head of)", re.I)
 EXCLUDE = re.compile(r"(\bsales\b|account (executive|manager|director)|recruit|talent|sourcer|marketing|counsel|\blegal\b|attorney|"
                      r"paralegal|accountant|payroll|\bhr\b|people partner|human resources|executive assistant|office manager|"
@@ -91,15 +91,19 @@ AI_NATIVE_ROLE = re.compile(r"(research (engineer|scientist)|researcher|member o
                             r"agent|reasoning|multimodal|speech|vision|data engineer|ai |ml )", re.I)
 
 
+COMPLIANCE = re.compile(r"(compliance|operations (associate|specialist|analyst|coordinator)|programs? associate|"
+                        r"\bassociate\b(?!.*(engineer|scientist|developer|research)))", re.I)
+
+
 def relevant(title, ai_native=False):
     t = title or ""
-    if EXCLUDE.search(t):
+    if EXCLUDE.search(t) or COMPLIANCE.search(t) or not ENG_WORD.search(t):
         return False
     if STRONG.search(t):
         return True
-    if ai_native and AI_NATIVE_ROLE.search(t + " ") and ENG_WORD.search(t):
+    if ai_native and AI_NATIVE_ROLE.search(t + " "):
         return True
-    return bool(AI_WORD.search(t) and ENG_WORD.search(t))
+    return bool(AI_WORD.search(t))
 
 
 def role_of(t):
@@ -126,6 +130,7 @@ def level_of(t, hint=""):
     s = f"{t} {hint}".lower()
     if re.search(r"intern\b|internship|new grad|graduate|trainee|fresher|campus|apprentice|student|working student|praktikum|werkstudent", s):
         return "fresher"
+    s = s.replace("member of technical staff", "mts")
     if re.search(r"\b(staff|principal|distinguished|director|head of|vp\b|vice president|chief|manager|lead|fellow)\b", s):
         return "lead"
     if re.search(r"\b(senior|sr\.?|iii|iv|l5|l6|e5|e6|level 3|expert)\b", s):
@@ -333,7 +338,11 @@ def salary(lo=None, hi=None, cur="", per=""):
 AI_NATIVE = set()   # filled from jobs_config.json: companies whose whole business is AI
 
 
+SEEN = {}
+
+
 def make(src, title, company, url, *, loc="", posted="", remote_flag=None, extra_loc=(), level_hint="", sal="", tags=()):
+    SEEN[src] = SEEN.get(src, 0) + 1
     title = clean(title, 140)
     company = clean(company, 80)
     if not title or not url or not relevant(title, norm(company) in AI_NATIVE):
@@ -516,8 +525,13 @@ def company_boards(prev_by_source):
     results, status = [], []
 
     def work(entry):
-        name, slug, guess = (entry + [None])[:3]
-        ats = resolve_board(name, slug, guess, cache)
+        name, slugs, guess = (entry + [None])[:3]
+        ats, slug = None, slugs.split("|")[0]
+        for cand in slugs.split("|"):
+            ats = resolve_board(name, cand, guess, cache)
+            if ats:
+                slug = cand
+                break
         if not ats:
             return name, slug, None, [], "no public board found"
         try:
@@ -749,7 +763,7 @@ def main():
                 j["source"], j["via"] = name, name
             all_jobs += jobs
             status.append({"name": name, "kind": "board", "url": home, "count": len(jobs), "error": err})
-            print(f"{name}: {len(jobs)} {err}", flush=True)
+            print(f"{name}: kept {len(jobs)} of {SEEN.get(name, 0)} read {err}", flush=True)
     all_jobs += comp_jobs
     status += comp_status
 

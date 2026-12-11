@@ -18,7 +18,7 @@
   ],
   [
    "Mistral AI",
-   "mistral",
+   "mistral|mistralai",
    "lever"
   ],
   [
@@ -28,12 +28,12 @@
   ],
   [
    "xAI",
-   "xai",
+   "xai|xaiinc|x-ai",
    "greenhouse"
   ],
   [
    "Google DeepMind",
-   "deepmind",
+   "deepmind|googledeepmind",
    "greenhouse"
   ],
   [
@@ -53,7 +53,7 @@
   ],
   [
    "Runway",
-   "runwayml",
+   "runwayml|runway",
    "greenhouse"
   ],
   [
@@ -68,7 +68,7 @@
   ],
   [
    "AI21 Labs",
-   "ai21labs",
+   "ai21labs|ai21",
    "greenhouse"
   ],
   [
@@ -78,7 +78,7 @@
   ],
   [
    "Fireworks AI",
-   "fireworksai",
+   "fireworksai|fireworks-ai|fireworks",
    "greenhouse"
   ],
   [
@@ -93,7 +93,7 @@
   ],
   [
    "Replicate",
-   "replicate",
+   "replicate|replicatehq",
    "ashby"
   ],
   [
@@ -108,7 +108,7 @@
   ],
   [
    "Qdrant",
-   "qdrant",
+   "qdrant|qdrant-1",
    "ashby"
   ],
   [
@@ -123,7 +123,7 @@
   ],
   [
    "Weights & Biases",
-   "wandb",
+   "wandb|weightsandbiases",
    "lever"
   ],
   [
@@ -138,7 +138,7 @@
   ],
   [
    "Cursor (Anysphere)",
-   "cursor",
+   "cursor|anysphere",
    "ashby"
   ],
   [
@@ -163,7 +163,7 @@
   ],
   [
    "Jasper",
-   "jasper",
+   "jasper|jasperai",
    "greenhouse"
   ],
   [
@@ -218,12 +218,12 @@
   ],
   [
    "Retool",
-   "retool",
+   "retool|tryretool",
    "ashby"
   ],
   [
    "Hebbia",
-   "hebbia",
+   "hebbia|hebbiaai",
    "ashby"
   ],
   [
@@ -248,7 +248,7 @@
   ],
   [
    "H2O.ai",
-   "h2oai",
+   "h2oai|h2o",
    "greenhouse"
   ],
   [
@@ -258,7 +258,7 @@
   ],
   [
    "DataRobot",
-   "datarobot",
+   "datarobot|datarobotinc",
    "greenhouse"
   ],
   [
@@ -363,7 +363,7 @@
   ],
   [
    "Grammarly",
-   "grammarly",
+   "grammarly|grammarlyinc",
    "greenhouse"
   ],
   [
@@ -418,12 +418,12 @@
   ],
   [
    "Canva",
-   "canva",
+   "canva|canvaau",
    "lever"
   ],
   [
    "Atlassian",
-   "atlassian",
+   "atlassian|atlassiancareers",
    "lever"
   ],
   [
@@ -433,7 +433,7 @@
   ],
   [
    "Rippling",
-   "rippling",
+   "rippling|rippling-1",
    "ashby"
   ],
   [
@@ -443,22 +443,22 @@
   ],
   [
    "Postman",
-   "postman",
+   "postman|postmanlabs",
    "greenhouse"
   ],
   [
    "BrowserStack",
-   "browserstack",
+   "browserstack|browserstackinc",
    "greenhouse"
   ],
   [
    "Razorpay",
-   "razorpay",
+   "razorpay|razorpaysoftware",
    "lever"
   ],
   [
    "PhonePe",
-   "phonepe",
+   "phonepe|phonepeprivatelimited",
    "greenhouse"
   ],
   [
@@ -483,12 +483,12 @@
   ],
   [
    "Innovaccer",
-   "innovaccer",
+   "innovaccer|innovaccerinc",
    "greenhouse"
   ],
   [
    "Fractal Analytics",
-   "fractal",
+   "fractal|fractalanalytics",
    "lever"
   ],
   [
@@ -498,27 +498,27 @@
   ],
   [
    "Quantiphi",
-   "quantiphi",
+   "quantiphi|quantiphiinc",
    "lever"
   ],
   [
    "Haptik",
-   "haptik",
+   "haptik|haptikai",
    "lever"
   ],
   [
    "Yellow.ai",
-   "yellowai",
+   "yellowai|yellow-ai|yellowmessenger",
    "lever"
   ],
   [
    "Gupshup",
-   "gupshup",
+   "gupshup|gupshupio",
    "lever"
   ],
   [
    "Uniphore",
-   "uniphore",
+   "uniphore|uniphoresoftware",
    "greenhouse"
   ],
   [
@@ -528,7 +528,7 @@
   ],
   [
    "Sprinklr",
-   "sprinklr",
+   "sprinklr|sprinklrinc",
    "greenhouse"
   ],
   [
@@ -543,42 +543,42 @@
   ],
   [
    "Juspay",
-   "juspay",
+   "juspay|juspaytechnologies",
    "lever"
   ],
   [
    "Dream11",
-   "dreamsports",
+   "dreamsports|dream11",
    "lever"
   ],
   [
    "ShareChat",
-   "sharechat",
+   "sharechat|mohallatech",
    "lever"
   ],
   [
    "Swiggy",
-   "swiggy",
+   "swiggy|bundltechnologies",
    "lever"
   ],
   [
    "Zepto",
-   "zepto",
+   "zepto|zeptonow",
    "lever"
   ],
   [
    "Nykaa",
-   "nykaa",
+   "nykaa|fsnecommerce",
    "lever"
   ],
   [
    "Mad Street Den",
-   "madstreetden",
+   "madstreetden|vue-ai|vueai",
    "lever"
   ],
   [
    "Rapido",
-   "rapido",
+   "rapido|rapidobikes",
    "lever"
   ],
   [
@@ -613,7 +613,7 @@
   ],
   [
    "Moveworks",
-   "moveworks",
+   "moveworks|moveworksinc",
    "greenhouse"
   ],
   [
@@ -623,7 +623,7 @@
   ],
   [
    "Adept",
-   "adept",
+   "adept|adeptai",
    "greenhouse"
   ],
   [
@@ -648,7 +648,7 @@
   ],
   [
    "Contextual AI",
-   "contextualai",
+   "contextualai|contextual",
    "ashby"
   ],
   [
@@ -663,7 +663,7 @@
   ],
   [
    "Fiddler AI",
-   "fiddlerlabs",
+   "fiddlerlabs|fiddlerai",
    "greenhouse"
   ],
   [
@@ -673,7 +673,7 @@
   ],
   [
    "Patronus AI",
-   "patronusai",
+   "patronusai|patronus",
    "ashby"
   ],
   [
@@ -688,12 +688,12 @@
   ],
   [
    "Groq",
-   "groq",
+   "groq|groqinc",
    "greenhouse"
   ],
   [
    "Cerebras",
-   "cerebrassystems",
+   "cerebrassystems|cerebras",
    "greenhouse"
   ],
   [
@@ -703,7 +703,7 @@
   ],
   [
    "Lambda",
-   "lambdalabs",
+   "lambdalabs|lambda",
    "ashby"
   ],
   [
@@ -733,7 +733,7 @@
   ],
   [
    "Skild AI",
-   "skildai",
+   "skildai|skild",
    "ashby"
   ],
   [
@@ -743,7 +743,7 @@
   ],
   [
    "Aurora",
-   "aurorainnovation",
+   "aurorainnovation|aurora",
    "greenhouse"
   ],
   [
@@ -763,7 +763,7 @@
   ],
   [
    "Tempus",
-   "tempus",
+   "tempus|tempuslabs",
    "greenhouse"
   ],
   [
@@ -783,7 +783,7 @@
   ],
   [
    "Hippocratic AI",
-   "hippocraticai",
+   "hippocraticai|hippocratic-ai",
    "ashby"
   ],
   [
@@ -803,12 +803,12 @@
   ],
   [
    "Luma AI",
-   "lumalabs",
+   "lumalabs|luma-ai|lumaai",
    "ashby"
   ],
   [
    "Black Forest Labs",
-   "blackforestlabs",
+   "blackforestlabs|bfl",
    "greenhouse"
   ],
   [
@@ -853,13 +853,558 @@
   ],
   [
    "Builder.ai",
-   "builderai",
+   "builderai|builder",
    "greenhouse"
   ],
   [
    "Kore.ai",
-   "koreai",
+   "koreai|kore",
    "greenhouse"
+  ],
+  [
+   "Supabase",
+   "supabase",
+   "ashby"
+  ],
+  [
+   "ClickHouse",
+   "clickhouse",
+   "greenhouse"
+  ],
+  [
+   "dbt Labs",
+   "dbtlabsinc|dbtlabs",
+   "greenhouse"
+  ],
+  [
+   "Fivetran",
+   "fivetran",
+   "greenhouse"
+  ],
+  [
+   "Grafana Labs",
+   "grafanalabs",
+   "greenhouse"
+  ],
+  [
+   "HashiCorp",
+   "hashicorp",
+   "greenhouse"
+  ],
+  [
+   "Temporal",
+   "temporaltechnologies|temporal",
+   "greenhouse"
+  ],
+  [
+   "Hightouch",
+   "hightouch",
+   "greenhouse"
+  ],
+  [
+   "Miro",
+   "miro|realtimeboardglobal",
+   "greenhouse"
+  ],
+  [
+   "Celonis",
+   "celonis",
+   "greenhouse"
+  ],
+  [
+   "UiPath",
+   "uipath",
+   "greenhouse"
+  ],
+  [
+   "Adyen",
+   "adyen",
+   "greenhouse"
+  ],
+  [
+   "Roblox",
+   "roblox",
+   "greenhouse"
+  ],
+  [
+   "Twitch",
+   "twitch",
+   "greenhouse"
+  ],
+  [
+   "DoorDash",
+   "doordashusa|doordash",
+   "greenhouse"
+  ],
+  [
+   "Squarespace",
+   "squarespace",
+   "greenhouse"
+  ],
+  [
+   "Chime",
+   "chime",
+   "greenhouse"
+  ],
+  [
+   "SoFi",
+   "sofi",
+   "greenhouse"
+  ],
+  [
+   "Wise",
+   "transferwise|wise",
+   "greenhouse"
+  ],
+  [
+   "Klarna",
+   "klarna",
+   "greenhouse"
+  ],
+  [
+   "Monzo",
+   "monzo",
+   "greenhouse"
+  ],
+  [
+   "N26",
+   "n26",
+   "greenhouse"
+  ],
+  [
+   "Zalando",
+   "zalando",
+   "greenhouse"
+  ],
+  [
+   "Delivery Hero",
+   "deliveryhero",
+   "greenhouse"
+  ],
+  [
+   "Ramp",
+   "ramp",
+   "ashby"
+  ],
+  [
+   "Clay",
+   "clay|claylabs",
+   "ashby"
+  ],
+  [
+   "HeyGen",
+   "heygen",
+   "ashby"
+  ],
+  [
+   "Captions",
+   "captions",
+   "ashby"
+  ],
+  [
+   "Tavus",
+   "tavus",
+   "ashby"
+  ],
+  [
+   "Ideogram",
+   "ideogram",
+   "ashby"
+  ],
+  [
+   "Krea",
+   "krea",
+   "ashby"
+  ],
+  [
+   "Cognition",
+   "cognition",
+   "ashby"
+  ],
+  [
+   "Factory",
+   "factory|factoryai",
+   "ashby"
+  ],
+  [
+   "Lovable",
+   "lovable",
+   "ashby"
+  ],
+  [
+   "StackBlitz",
+   "stackblitz",
+   "ashby"
+  ],
+  [
+   "Windsurf",
+   "windsurf|codeium",
+   "ashby"
+  ],
+  [
+   "Sourcegraph",
+   "sourcegraph|sourcegraph91",
+   "greenhouse"
+  ],
+  [
+   "Tabnine",
+   "tabnine",
+   "greenhouse"
+  ],
+  [
+   "Hex",
+   "hex",
+   "ashby"
+  ],
+  [
+   "Vanta",
+   "vanta",
+   "ashby"
+  ],
+  [
+   "Abnormal Security",
+   "abnormalsecurity",
+   "greenhouse"
+  ],
+  [
+   "PathAI",
+   "pathai",
+   "greenhouse"
+  ],
+  [
+   "Owkin",
+   "owkin",
+   "lever"
+  ],
+  [
+   "1X",
+   "1x|1xtechnologies",
+   "ashby"
+  ],
+  [
+   "Agility Robotics",
+   "agilityrobotics",
+   "greenhouse"
+  ],
+  [
+   "Anduril",
+   "anduril|andurilindustries",
+   "greenhouse"
+  ],
+  [
+   "Shield AI",
+   "shieldai",
+   "lever"
+  ],
+  [
+   "Applied Intuition",
+   "appliedintuition",
+   "greenhouse"
+  ],
+  [
+   "Zilliz",
+   "zilliz",
+   "greenhouse"
+  ],
+  [
+   "Neon",
+   "neon|neondatabase",
+   "ashby"
+  ],
+  [
+   "Airbyte",
+   "airbyte",
+   "greenhouse"
+  ],
+  [
+   "Starburst",
+   "starburst|starburstdata",
+   "greenhouse"
+  ],
+  [
+   "Atlan",
+   "atlan|atlanhq",
+   "ashby"
+  ],
+  [
+   "Chargebee",
+   "chargebee",
+   "lever"
+  ],
+  [
+   "Hasura",
+   "hasura",
+   "lever"
+  ],
+  [
+   "CleverTap",
+   "clevertap",
+   "lever"
+  ],
+  [
+   "MoEngage",
+   "moengage",
+   "greenhouse"
+  ],
+  [
+   "Whatfix",
+   "whatfix",
+   "greenhouse"
+  ],
+  [
+   "Krutrim",
+   "krutrim|olakrutrim",
+   "lever"
+  ],
+  [
+   "Exotel",
+   "exotel",
+   "lever"
+  ],
+  [
+   "Pine Labs",
+   "pinelabs",
+   "lever"
+  ],
+  [
+   "Navi",
+   "navi|navitechnologies",
+   "lever"
+  ],
+  [
+   "Unacademy",
+   "unacademy",
+   "lever"
+  ],
+  [
+   "upGrad",
+   "upgrad",
+   "lever"
+  ],
+  [
+   "Atomicwork",
+   "atomicwork",
+   "ashby"
+  ],
+  [
+   "Composio",
+   "composio",
+   "ashby"
+  ],
+  [
+   "Simplismart",
+   "simplismart",
+   "ashby"
+  ],
+  [
+   "Giga ML",
+   "gigaml|giga",
+   "ashby"
+  ],
+  [
+   "Rocketlane",
+   "rocketlane",
+   "lever"
+  ],
+  [
+   "Spinny",
+   "spinny",
+   "lever"
+  ],
+  [
+   "Ather Energy",
+   "atherenergy",
+   "lever"
+  ],
+  [
+   "Paytm",
+   "paytm",
+   "lever"
+  ],
+  [
+   "Slice",
+   "slice|sliceit",
+   "lever"
+  ],
+  [
+   "Jupiter",
+   "jupiter|jupitermoney",
+   "lever"
+  ],
+  [
+   "Wipro (Lab45)",
+   "lab45",
+   "greenhouse"
+  ],
+  [
+   "Mphasis",
+   "mphasis",
+   "greenhouse"
+  ],
+  [
+   "Persistent Systems",
+   "persistent",
+   "lever"
+  ],
+  [
+   "Thoughtworks",
+   "thoughtworks",
+   "greenhouse"
+  ],
+  [
+   "EPAM",
+   "epam",
+   "greenhouse"
+  ],
+  [
+   "Globant",
+   "globant",
+   "greenhouse"
+  ],
+  [
+   "Gojek",
+   "gojek|gotogroup",
+   "lever"
+  ],
+  [
+   "Grab",
+   "grab",
+   "greenhouse"
+  ],
+  [
+   "Shopee",
+   "shopee",
+   "greenhouse"
+  ],
+  [
+   "Canonical",
+   "canonical",
+   "greenhouse"
+  ],
+  [
+   "Mozilla",
+   "mozilla",
+   "greenhouse"
+  ],
+  [
+   "Wikimedia",
+   "wikimedia",
+   "greenhouse"
+  ],
+  [
+   "Toast",
+   "toasttab|toast",
+   "greenhouse"
+  ],
+  [
+   "Gusto",
+   "gusto",
+   "greenhouse"
+  ],
+  [
+   "Lattice",
+   "lattice",
+   "greenhouse"
+  ],
+  [
+   "Benchling",
+   "benchling",
+   "greenhouse"
+  ],
+  [
+   "Flexport",
+   "flexport",
+   "greenhouse"
+  ],
+  [
+   "Faire",
+   "faire",
+   "greenhouse"
+  ],
+  [
+   "Webflow",
+   "webflow",
+   "greenhouse"
+  ],
+  [
+   "Calendly",
+   "calendly",
+   "greenhouse"
+  ],
+  [
+   "Linear",
+   "linear",
+   "ashby"
+  ],
+  [
+   "Mercury",
+   "mercury",
+   "greenhouse"
+  ],
+  [
+   "Imply",
+   "imply",
+   "greenhouse"
+  ],
+  [
+   "Unstructured",
+   "unstructured|unstructuredtechnologies",
+   "ashby"
+  ],
+  [
+   "Mem0",
+   "mem0",
+   "ashby"
+  ],
+  [
+   "Letta",
+   "letta",
+   "ashby"
+  ],
+  [
+   "CrewAI",
+   "crewai",
+   "ashby"
+  ],
+  [
+   "Arcee AI",
+   "arcee|arceeai",
+   "ashby"
+  ],
+  [
+   "Nomic AI",
+   "nomic|nomicai",
+   "ashby"
+  ],
+  [
+   "Cartesia",
+   "cartesia",
+   "ashby"
+  ],
+  [
+   "Sesame",
+   "sesame",
+   "ashby"
+  ],
+  [
+   "Hume AI",
+   "humeai|hume",
+   "ashby"
+  ],
+  [
+   "Speechmatics",
+   "speechmatics",
+   "greenhouse"
+  ],
+  [
+   "Rasa",
+   "rasa",
+   "greenhouse"
+  ],
+  [
+   "Mindtickle",
+   "mindtickle",
+   "lever"
   ]
  ],
  "ai_native": [
@@ -937,6 +1482,37 @@
   "Typeface",
   "Moveworks",
   "Glean",
-  "Mad Street Den"
+  "Mad Street Den",
+  "HeyGen",
+  "Captions",
+  "Tavus",
+  "Ideogram",
+  "Krea",
+  "Cognition",
+  "Factory",
+  "Lovable",
+  "Windsurf",
+  "Tabnine",
+  "PathAI",
+  "Owkin",
+  "Zilliz",
+  "Krutrim",
+  "Atomicwork",
+  "Composio",
+  "Simplismart",
+  "Giga ML",
+  "Unstructured",
+  "Mem0",
+  "Letta",
+  "CrewAI",
+  "Arcee AI",
+  "Nomic AI",
+  "Cartesia",
+  "Sesame",
+  "Hume AI",
+  "Speechmatics",
+  "Rasa",
+  "1X",
+  "Lab45"
  ]
 }
