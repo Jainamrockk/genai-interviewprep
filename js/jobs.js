@@ -203,14 +203,32 @@
     function paint() {
       $("#jcount").textContent = `${list.length.toLocaleString()} of ${jobs.length.toLocaleString()} jobs`;
       $("#jlist").innerHTML = list.slice(0, shown).map(card).join("") || `<div class="card empty">No jobs match these filters. Try a wider date range or fewer filters.</div>`;
-      $("#jmore").hidden = shown >= list.length;
-      body.querySelectorAll(".jsave").forEach(b => b.onclick = () => { const id = b.dataset.id; ST.saved[id] ? delete ST.saved[id] : (ST.saved[id] = 1); save(); b.classList.toggle("on"); });
-      body.querySelectorAll(".japp").forEach(b => b.onclick = () => { const id = b.dataset.id; ST.applied[id] ? delete ST.applied[id] : (ST.applied[id] = new Date().toISOString().slice(0, 10)); save(); b.classList.toggle("on"); b.closest(".job").classList.toggle("applied"); });
+      moreBtn();
+      bind($("#jlist"));
+    }
+    function moreBtn() {
+      const left = list.length - shown, b = $("#jmore");
+      b.hidden = left <= 0;
+      b.style.display = left > 0 ? "" : "none";
+      b.textContent = `Show ${Math.min(50, left)} more (${left} left)`;
+    }
+    function more() {
+      const start = shown; shown += 50;
+      const tmp = document.createElement("div");
+      tmp.innerHTML = list.slice(start, shown).map(card).join("");
+      bind(tmp);
+      const box = $("#jlist");
+      while (tmp.firstChild) box.appendChild(tmp.firstChild);
+      moreBtn();
+    }
+    function bind(root) {
+      root.querySelectorAll(".jsave").forEach(b => b.onclick = () => { const id = b.dataset.id; ST.saved[id] ? delete ST.saved[id] : (ST.saved[id] = 1); save(); b.classList.toggle("on"); });
+      root.querySelectorAll(".japp").forEach(b => b.onclick = () => { const id = b.dataset.id; ST.applied[id] ? delete ST.applied[id] : (ST.applied[id] = new Date().toISOString().slice(0, 10)); save(); b.classList.toggle("on"); b.closest(".job").classList.toggle("applied"); });
     }
     let timer;
     body.querySelectorAll(".jfilters select").forEach(el => el.onchange = () => { read(); apply(); });
     body.querySelectorAll("#jq, #jco").forEach(el => el.oninput = () => { clearTimeout(timer); timer = setTimeout(() => { read(); apply(); }, 200); });
-    $("#jmore").onclick = () => { shown += 50; paint(); };
+    $("#jmore").onclick = more;
     $("#jreset").onclick = () => { ST.f = {}; save(); draw(app, d, {}); };
     read(); apply();
 

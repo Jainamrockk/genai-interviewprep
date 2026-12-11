@@ -18,6 +18,7 @@ main{padding:24px 28px 80px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
 .row{display:flex;align-items:center}.gap{gap:10px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.center{justify-content:center;text-align:center}
 .muted{color:var(--muted)}.small{font-size:.83rem}
+[hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:10px 16px;border-radius:10px;font:600 .92rem var(--font);cursor:pointer;transition:.15s}
 .btn:hover{border-color:var(--acc);text-decoration:none;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,var(--acc2)));border-color:transparent;color:#fff}
 .btn.ghost{background:transparent}.btn.sm{padding:6px 11px;font-size:.82rem}.btn.lg{padding:14px 30px;font-size:1rem}
