@@ -558,33 +558,45 @@
   const LANES = [["user", "Users & clients"], ["edge", "Gateway & auth"], ["app", "Services & orchestration"], ["ai", "Models"], ["data", "Data & storage"], ["ops", "Monitoring & eval"]];
   function diagram(spec) {
     if (!spec || !spec.nodes || !spec.nodes.length) return "";
-    const lanes = LANES.filter(([k]) => spec.nodes.some(n => n.lane === k));
-    const colW = 250, boxW = 170, boxH = 52, gapY = 26, top = 44, padX = 16, gapX = colW - boxW; const lab = {};
-    const pos = {}; let maxRows = 0;
-    lanes.forEach(([k], ci) => { const ns = spec.nodes.filter(n => n.lane === k); maxRows = Math.max(maxRows, ns.length);
-      ns.forEach((n, ri) => { pos[n.id] = { x: padX + ci * colW, y: top + ri * (boxH + gapY), ci }; }); });
-    spec.nodes.filter(n => !pos[n.id]).forEach((n, i) => { pos[n.id] = { x: padX, y: top + (maxRows + i) * (boxH + gapY), ci: 0 }; maxRows++; });
-    const W = padX * 2 + lanes.length * colW - (colW - boxW), H = top + maxRows * (boxH + gapY) + 10;
-    const wrap = s => { const words = String(s).split(" "); const lines = [""]; words.forEach(w => { if ((lines[lines.length - 1] + " " + w).trim().length > 22 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + " " + w).trim(); }); return lines.slice(0, 2); };
+    const nodes = spec.nodes, ids = nodes.map(n => n.id), idx = Object.fromEntries(ids.map((id, i) => [id, i]));
+    const edgesIn = (spec.edges || []).filter(e => e.from in idx && e.to in idx && e.from !== e.to);
+    // drop back edges (DFS) so the rest forms a left-to-right flow
+    const out = ids.map(() => []); edgesIn.forEach((e, k) => out[idx[e.from]].push(k));
+    const state = ids.map(() => 0), back = new Set(); const indeg = ids.map(() => 0); edgesIn.forEach(e => indeg[idx[e.to]]++);
+    const dfs = v => { state[v] = 1; out[v].forEach(k => { const w = idx[edgesIn[k].to]; if (state[w] === 1) back.add(k); else if (!state[w]) dfs(w); }); state[v] = 2; };
+    ids.forEach((_, v) => { if (!indeg[v] && !state[v]) dfs(v); }); ids.forEach((_, v) => { if (!state[v]) dfs(v); });
+    const rank = ids.map(() => 0);
+    for (let it = 0; it < ids.length; it++) edgesIn.forEach((e, k) => { if (back.has(k)) return; const a = idx[e.from], b = idx[e.to]; if (rank[b] < rank[a] + 1) rank[b] = rank[a] + 1; });
+    // pull pure sinks next to their source rather than far right
+    const nR = Math.max(...rank) + 1, cols = Array.from({ length: nR }, () => []);
+    ids.forEach((_, v) => cols[rank[v]].push(v));
+    const row = ids.map(() => 0); cols.forEach(c => c.forEach((v, i) => row[v] = i));
+    for (let pass = 0; pass < 3; pass++) cols.forEach((c, ci) => { if (!ci) return;
+      const bc = v => { const ps = edgesIn.filter((e, k) => !back.has(k) && idx[e.to] === v).map(e => row[idx[e.from]]); return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : row[v]; };
+      c.sort((a, b) => bc(a) - bc(b)); c.forEach((v, i) => row[v] = i); });
+    const colW = 250, boxW = 172, boxH = 52, gapY = 30, top = 46, padX = 16, gapX = colW - boxW;
+    const maxRows = Math.max(...cols.map(c => c.length));
+    const pos = ids.map((_, v) => { const c = cols[rank[v]], off = (maxRows - c.length) * (boxH + gapY) / 2; return { x: padX + rank[v] * colW, y: top + off + row[v] * (boxH + gapY) }; });
+    const W = padX * 2 + nR * colW - gapX, H = top + maxRows * (boxH + gapY) + 40;
+    const wrap = s => { const words = String(s).split(" "); const lines = [""]; words.forEach(w => { const cur = lines[lines.length - 1]; if ((cur + " " + w).trim().length > 21 && cur) lines.push(w); else lines[lines.length - 1] = (cur + " " + w).trim(); }); return lines.slice(0, 3); };
+    const placed = []; const place = (x, y, txt, anchor) => { const w = txt.length * 5.6 + 6, x0 = anchor === "middle" ? x - w / 2 : x; let yy = y, tries = 0;
+      const hit = yy2 => placed.some(p => x0 < p.x + p.w && x0 + w > p.x && yy2 - 11 < p.y && yy2 + 1 > p.y - 12) || pos.some(p => x0 < p.x + boxW && x0 + w > p.x && yy2 - 11 < p.y + boxH && yy2 + 1 > p.y);
+      while (hit(yy) && tries < 12) { yy += (tries % 2 ? -1 : 1) * 13 * (tries + 1); tries++; }
+      placed.push({ x: x0, y: yy, w }); return yy; };
     let edges = "", labels = "";
-    (spec.edges || []).forEach(e => { const a = pos[e.from], b = pos[e.to]; if (!a || !b) return;
-      let x1, y1, x2, y2, d;
-      if (a.ci < b.ci) { x1 = a.x + boxW; y1 = a.y + boxH / 2; x2 = b.x; y2 = b.y + boxH / 2; const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`; }
-      else if (a.ci > b.ci) { x1 = a.x; y1 = a.y + boxH / 2 + 8; x2 = b.x + boxW; y2 = b.y + boxH / 2 + 8; const mx = (x1 + x2) / 2; d = `M${x1},${y1} C${mx},${y1 + 30} ${mx},${y2 + 30} ${x2},${y2}`; }
-      else { const down = b.y > a.y; x1 = a.x + boxW / 2; y1 = down ? a.y + boxH : a.y; x2 = b.x + boxW / 2; y2 = down ? b.y : b.y + boxH; if (Math.abs(b.y - a.y) > boxH + gapY + 1) { x1 = x2 = a.x + boxW - 14; } d = `M${x1},${y1} L${x2},${y2}`; }
-      edges += `<path class="dg-e" d="${d}" marker-end="url(#dgarrow)"/>`;
-      if (e.label) { const n = lab[e.to] = (lab[e.to] || 0) + 1; let lx, ly, an = "middle";
-        if (a.ci < b.ci) { lx = b.x - gapX / 2; ly = b.y + boxH / 2 - 8 - (n - 1) * 13; }
-        else if (a.ci > b.ci) { lx = b.x + boxW + gapX / 2; ly = b.y + boxH / 2 + 26 + (n - 1) * 13; }
-        else { lx = x1 + 6; ly = (y1 + y2) / 2 + 4; an = "start"; }
-        labels += `<text class="dg-el" x="${lx}" y="${ly}" text-anchor="${an}">${escH(e.label)}</text>`; }
-    });
-    const heads = lanes.map(([k, name], ci) => `<text class="dg-lane" x="${padX + ci * colW + boxW / 2}" y="20" text-anchor="middle">${name}</text>`).join("");
-    const boxes = spec.nodes.map(n => { const p = pos[n.id], ls = wrap(n.label);
-      return `<g class="dg-n dg-${escH(n.lane || "app")}"><rect x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}" rx="10"/>${ls.map((l, i) => `<text x="${p.x + boxW / 2}" y="${p.y + boxH / 2 + (i - (ls.length - 1) / 2) * 15 + 5}" text-anchor="middle">${escH(l)}</text>`).join("")}</g>`; }).join("");
-    return `<figure class="diagram">${spec.title ? `<figcaption>${escH(spec.title)}</figcaption>` : ""}<div class="scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escH(spec.title || "Architecture diagram")}">
+    edgesIn.forEach((e, k) => { const a = pos[idx[e.from]], b = pos[idx[e.to]]; let d, lx, ly, cls = "dg-e";
+      if (!back.has(k) && b.x > a.x) { const x1 = a.x + boxW, y1 = a.y + boxH / 2, x2 = b.x, y2 = b.y + boxH / 2, mx = x1 + gapX / 2; d = `M${x1},${y1} C${mx + 20},${y1} ${x2 - 30},${y2} ${x2},${y2}`; lx = (x2 - gapX / 2); ly = y2 - 6; if (b.x - a.x > colW) { lx = x1 + gapX / 2; ly = y1 - 6; } }
+      else if (b.x === a.x) { const down = b.y > a.y, x = a.x + boxW / 2; d = `M${x},${down ? a.y + boxH : a.y} L${x},${down ? b.y : b.y + boxH}`; lx = x + 6; ly = (a.y + b.y + boxH) / 2 + 4; }
+      else { cls += " dg-back"; const x1 = a.x + boxW / 2, y1 = a.y + boxH, x2 = b.x + boxW / 2, y2 = b.y + boxH, yb = Math.max(y1, y2) + 26; d = `M${x1},${y1} C${x1},${yb} ${x2},${yb} ${x2},${y2}`; lx = (x1 + x2) / 2; ly = yb + 2; }
+      edges += `<path class="${cls}" d="${d}" marker-end="url(#dgarrow)"/>`;
+      if (e.label) { const an = b.x === a.x ? "start" : "middle"; const yy = place(lx, ly, e.label, an); labels += `<text class="dg-el" x="${lx}" y="${yy}" text-anchor="${an}">${escH(e.label)}</text>`; } });
+    const lanes = LANES.filter(([k]) => nodes.some(n => n.lane === k));
+    let lgx = padX; const legend = lanes.map(([k, name]) => { const s = `<g class="dg-n dg-${k}"><rect x="${lgx}" y="10" width="14" height="14" rx="4"/></g><text class="dg-lane" x="${lgx + 20}" y="21">${name}</text>`; lgx += 30 + name.length * 7.2; return s; }).join("");
+    const boxes = nodes.map((n, v) => { const p = pos[v], ls = wrap(n.label);
+      return `<g class="dg-n dg-${escH(n.lane || "app")}"><rect x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}" rx="10"/>${ls.map((l, i) => `<text x="${p.x + boxW / 2}" y="${p.y + boxH / 2 + (i - (ls.length - 1) / 2) * 14 + 4.5}" text-anchor="middle">${escH(l)}</text>`).join("")}</g>`; }).join("");
+    return `<figure class="diagram">${spec.title ? `<figcaption>${escH(spec.title)}</figcaption>` : ""}<div class="scroll"><svg viewBox="0 0 ${Math.max(W, lgx)} ${H}" width="${Math.max(W, lgx)}" height="${H}" role="img" aria-label="${escH(spec.title || "Architecture diagram")}">
       <defs><marker id="dgarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-ah"/></marker></defs>
-      ${heads}${edges}${boxes}${labels}</svg></div></figure>`;
+      ${legend}${edges}${boxes}${labels}</svg></div><div class="muted small">Read left to right in the order data flows. Dashed arrows go back to an earlier step.</div></figure>`;
   }
 
   // ───────── quiz runner (shared by the quiz page and topic lessons) ─────────
