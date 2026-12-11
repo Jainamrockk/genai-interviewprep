@@ -1,4 +1,13 @@
 {
+ "1x": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "1X"
+ },
+ "abnormalsecurity": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Abnormal Security"
+ },
  "abridge": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
@@ -8,10 +17,28 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Adept"
  },
+ "adeptai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Adept"
+ },
+ "adyen": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Adyen"
+ },
  "affirm": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Affirm"
+ },
+ "agilityrobotics": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Agility Robotics"
+ },
+ "ai21": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "AI21 Labs"
  },
  "ai21labs": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -21,6 +48,11 @@
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Airbnb"
+ },
+ "airbyte": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Airbyte"
  },
  "airtable": {
   "ats": "greenhouse",
@@ -42,6 +74,15 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Andela"
  },
+ "anduril": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Anduril"
+ },
+ "andurilindustries": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Anduril"
+ },
  "anthropic": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
@@ -51,6 +92,22 @@
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Anyscale"
+ },
+ "anysphere": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Cursor (Anysphere)"
+ },
+ "appliedintuition": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Applied Intuition"
+ },
+ "arcee": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Arcee AI"
+ },
+ "arceeai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Arcee AI"
  },
  "arizeai": {
   "ats": "greenhouse",
@@ -67,9 +124,30 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "AssemblyAI"
  },
+ "atherenergy": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Ather Energy"
+ },
+ "atlan": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Atlan"
+ },
  "atlassian": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Atlassian"
+ },
+ "atlassiancareers": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Atlassian"
+ },
+ "atomicwork": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Atomicwork"
+ },
+ "aurora": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Aurora"
  },
  "aurorainnovation": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -79,6 +157,15 @@
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Baseten"
+ },
+ "benchling": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Benchling"
+ },
+ "bfl": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Black Forest Labs"
  },
  "blackforestlabs": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -93,18 +180,63 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "BrowserStack"
  },
+ "browserstackinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "BrowserStack"
+ },
+ "builder": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Builder.ai"
+ },
  "builderai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Builder.ai"
+ },
+ "bundltechnologies": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Swiggy"
  },
  "c3iot": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "C3 AI"
  },
+ "calendly": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Calendly"
+ },
+ "canonical": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Canonical"
+ },
  "canva": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Canva"
+ },
+ "canvaau": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Canva"
+ },
+ "captions": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Captions"
+ },
+ "cartesia": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Cartesia"
+ },
+ "celonis": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Celonis"
+ },
+ "cerebras": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Cerebras"
  },
  "cerebrassystems": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -115,10 +247,42 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Character.AI"
  },
+ "chargebee": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Chargebee"
+ },
+ "chime": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Chime"
+ },
+ "clay": {
+  "ats": "recruitee",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Clay"
+ },
+ "clevertap": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "CleverTap"
+ },
+ "clickhouse": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "ClickHouse"
+ },
  "cloudflare": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Cloudflare"
+ },
+ "codeium": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Windsurf"
+ },
+ "cognition": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Cognition"
  },
  "cohere": {
   "ats": "ashby",
@@ -130,10 +294,19 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Coinbase"
  },
+ "composio": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Composio"
+ },
  "confluent": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Confluent"
+ },
+ "contextual": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Contextual AI"
  },
  "contextualai": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -153,6 +326,10 @@
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Cresta"
+ },
+ "crewai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "CrewAI"
  },
  "crusoe": {
   "ats": "ashby",
@@ -182,6 +359,18 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "DataRobot"
  },
+ "datarobotinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "DataRobot"
+ },
+ "dbtlabs": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "dbt Labs"
+ },
+ "dbtlabsinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "dbt Labs"
+ },
  "decagon": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
@@ -206,10 +395,23 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Google DeepMind"
  },
+ "deliveryhero": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Delivery Hero"
+ },
  "discord": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Discord"
+ },
+ "doordashusa": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "DoorDash"
+ },
+ "dream11": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Dream11"
  },
  "dreamsports": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -240,10 +442,32 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "ElevenLabs"
  },
+ "epam": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "EPAM"
+ },
+ "exotel": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Exotel"
+ },
+ "factory": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Factory"
+ },
  "faculty": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Faculty"
+ },
+ "faire": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Faire"
+ },
+ "fiddlerai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Fiddler AI"
  },
  "fiddlerlabs": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -259,18 +483,50 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Figure AI"
  },
+ "fireworks": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Fireworks AI"
+ },
+ "fireworks-ai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Fireworks AI"
+ },
  "fireworksai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Fireworks AI"
+ },
+ "fivetran": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Fivetran"
+ },
+ "flexport": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Flexport"
  },
  "fractal": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Fractal Analytics"
  },
+ "fractalanalytics": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Fractal Analytics"
+ },
+ "fsnecommerce": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Nykaa"
+ },
  "galileo": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Galileo"
+ },
+ "gigaml": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Giga ML"
  },
  "gitlab": {
   "ats": "greenhouse",
@@ -287,17 +543,50 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Glean"
  },
+ "globant": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Globant"
+ },
+ "gojek": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Gojek"
+ },
  "gongio": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Gong"
  },
+ "googledeepmind": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Google DeepMind"
+ },
+ "gotogroup": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Gojek"
+ },
+ "grab": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Grab"
+ },
+ "grafanalabs": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Grafana Labs"
+ },
  "grammarly": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Grammarly"
  },
+ "grammarlyinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Grammarly"
+ },
  "groq": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "Groq"
+ },
+ "groqinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "Groq"
  },
  "groww": {
@@ -309,6 +598,19 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Gupshup"
  },
+ "gupshupio": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Gupshup"
+ },
+ "gusto": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Gusto"
+ },
+ "h2o": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "H2O.ai"
+ },
  "h2oai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "H2O.ai"
@@ -317,19 +619,54 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Haptik"
  },
+ "haptikai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Haptik"
+ },
  "harvey": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Harvey"
  },
+ "hashicorp": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "HashiCorp"
+ },
+ "hasura": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Hasura"
+ },
  "hebbia": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "Hebbia"
+ },
+ "hebbiaai": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "Hebbia"
  },
  "helsing": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Helsing"
+ },
+ "hex": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Hex"
+ },
+ "heygen": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "HeyGen"
+ },
+ "hightouch": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Hightouch"
+ },
+ "hippocratic-ai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Hippocratic AI"
  },
  "hippocraticai": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -344,10 +681,25 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Humanloop"
  },
+ "humeai": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Hume AI"
+ },
+ "ideogram": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Ideogram"
+ },
  "imbue": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Imbue"
+ },
+ "imply": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Imply"
  },
  "inflectionai": {
   "ats": "greenhouse",
@@ -361,6 +713,10 @@
  },
  "innovaccer": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "Innovaccer"
+ },
+ "innovaccerinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "Innovaccer"
  },
  "insitro": {
@@ -392,18 +748,60 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Jasper"
  },
+ "jasperai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Jasper"
+ },
+ "jupiter": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Jupiter"
+ },
+ "jupitermoney": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Jupiter"
+ },
  "juspay": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Juspay"
+ },
+ "juspaytechnologies": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Juspay"
+ },
+ "klarna": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Klarna"
+ },
+ "kore": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Kore.ai"
  },
  "koreai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Kore.ai"
  },
+ "krea": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Krea"
+ },
+ "krutrim": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Krutrim"
+ },
+ "lab45": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Wipro (Lab45)"
+ },
  "labelbox": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Labelbox"
+ },
+ "lambda": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Lambda"
  },
  "lambdalabs": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -414,10 +812,25 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "LangChain"
  },
+ "lattice": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Lattice"
+ },
+ "letta": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Letta"
+ },
  "lightningai": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Lightning AI"
+ },
+ "linear": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Linear"
  },
  "liquid-ai": {
   "ats": "ashby",
@@ -428,6 +841,20 @@
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "LlamaIndex"
+ },
+ "lovable": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Lovable"
+ },
+ "luma-ai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Luma AI"
+ },
+ "lumaai": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Luma AI"
  },
  "lumalabs": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -447,13 +874,37 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Meesho"
  },
+ "mem0": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Mem0"
+ },
  "mercor": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Mercor"
  },
+ "mercury": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Mercury"
+ },
+ "mindtickle": {
+  "ats": "lever",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Mindtickle"
+ },
+ "miro": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Miro"
+ },
  "mistral": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "Mistral AI"
+ },
+ "mistralai": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "Mistral AI"
  },
  "modal": {
@@ -461,19 +912,65 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Modal"
  },
+ "moengage": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "MoEngage"
+ },
+ "mohallatech": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "ShareChat"
+ },
  "mongodb": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "MongoDB"
  },
+ "monzo": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Monzo"
+ },
  "moveworks": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Moveworks"
+ },
+ "moveworksinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Moveworks"
+ },
+ "mozilla": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Mozilla"
+ },
+ "mphasis": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Mphasis"
+ },
+ "n26": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "N26"
+ },
+ "navi": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Navi"
  },
  "nebius": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Nebius"
+ },
+ "neon": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Neon"
+ },
+ "nomic": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Nomic AI"
  },
  "notion": {
   "ats": "ashby",
@@ -499,27 +996,59 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Okta"
  },
+ "olakrutrim": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Krutrim"
+ },
  "openai": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "OpenAI"
+ },
+ "owkin": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Owkin"
  },
  "palantir": {
   "ats": "lever",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Palantir"
  },
+ "pathai": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "PathAI"
+ },
+ "patronus": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Patronus AI"
+ },
  "patronusai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Patronus AI"
+ },
+ "paytm": {
+  "ats": "lever",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Paytm"
  },
  "perplexity": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Perplexity"
  },
+ "persistent": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Persistent Systems"
+ },
  "phonepe": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "PhonePe"
+ },
+ "phonepeprivatelimited": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "PhonePe"
  },
  "photoroom": {
@@ -541,6 +1070,10 @@
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Pinecone"
+ },
+ "pinelabs": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Pine Labs"
  },
  "pinterest": {
   "ats": "greenhouse",
@@ -566,20 +1099,50 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Postman"
  },
+ "postmanlabs": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Postman"
+ },
  "qdrant": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "Qdrant"
+ },
+ "qdrant-1": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "Qdrant"
  },
  "quantiphi": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Quantiphi"
  },
+ "quantiphiinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Quantiphi"
+ },
+ "ramp": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Ramp"
+ },
  "rapido": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Rapido"
  },
+ "rapidobikes": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Rapido"
+ },
+ "rasa": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Rasa"
+ },
  "razorpay": {
   "missing": "2026-12-11T08:44:57+00:00",
+  "name": "Razorpay"
+ },
+ "razorpaysoftware": {
+  "missing": "2026-12-11T08:47:44+00:00",
   "name": "Razorpay"
  },
  "recursionpharmaceuticals": {
@@ -601,6 +1164,10 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Replicate"
  },
+ "replicatehq": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Replicate"
+ },
  "replit": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
@@ -614,10 +1181,28 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Rippling"
  },
+ "rippling-1": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Rippling"
+ },
  "robinhood": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Robinhood"
+ },
+ "roblox": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Roblox"
+ },
+ "rocketlane": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Rocketlane"
+ },
+ "runway": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Runway"
  },
  "runwayml": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -643,9 +1228,23 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Scale AI"
  },
+ "sesame": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Sesame"
+ },
  "sharechat": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "ShareChat"
+ },
+ "shieldai": {
+  "ats": "lever",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Shield AI"
+ },
+ "shopee": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Shopee"
  },
  "sierra": {
   "ats": "ashby",
@@ -657,9 +1256,22 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Sigmoid"
  },
+ "simplismart": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Simplismart"
+ },
+ "skild": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Skild AI"
+ },
  "skildai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Skild AI"
+ },
+ "slice": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Slice"
  },
  "snorkelai": {
   "ats": "greenhouse",
@@ -671,6 +1283,29 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Snowflake"
  },
+ "sofi": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "SoFi"
+ },
+ "sourcegraph": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Sourcegraph"
+ },
+ "sourcegraph91": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Sourcegraph"
+ },
+ "speechmatics": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Speechmatics"
+ },
+ "spinny": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Spinny"
+ },
  "spotify": {
   "ats": "lever",
   "found": "2026-12-11T08:44:57+00:00",
@@ -680,10 +1315,29 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Sprinklr"
  },
+ "sprinklrinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Sprinklr"
+ },
+ "squarespace": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Squarespace"
+ },
  "stabilityai": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Stability AI"
+ },
+ "stackblitz": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "StackBlitz"
+ },
+ "starburst": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Starburst"
  },
  "stripe": {
   "ats": "greenhouse",
@@ -695,6 +1349,11 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Suno"
  },
+ "supabase": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Supabase"
+ },
  "swiggy": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Swiggy"
@@ -704,9 +1363,45 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Synthesia"
  },
+ "tabnine": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Tabnine"
+ },
+ "tavus": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Tavus"
+ },
+ "temporal": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Temporal"
+ },
+ "temporaltechnologies": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Temporal"
+ },
  "tempus": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Tempus"
+ },
+ "tempuslabs": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Tempus"
+ },
+ "thoughtworks": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Thoughtworks"
+ },
+ "toast": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Toast"
+ },
+ "toasttab": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Toast"
  },
  "togetherai": {
   "ats": "greenhouse",
@@ -723,6 +1418,14 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Tractable"
  },
+ "transferwise": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Wise"
+ },
+ "tryretool": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Retool"
+ },
  "turing": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
@@ -733,14 +1436,46 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Twilio"
  },
+ "twitch": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Twitch"
+ },
  "typeface": {
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Typeface"
  },
+ "uipath": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "UiPath"
+ },
+ "unacademy": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Unacademy"
+ },
  "uniphore": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Uniphore"
+ },
+ "uniphoresoftware": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Uniphore"
+ },
+ "unstructured": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Unstructured"
+ },
+ "upgrad": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "upGrad"
+ },
+ "vanta": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Vanta"
  },
  "vectara": {
   "ats": "greenhouse",
@@ -751,6 +1486,14 @@
   "ats": "greenhouse",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Vercel"
+ },
+ "vue-ai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Mad Street Den"
+ },
+ "vueai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Mad Street Den"
  },
  "wandb": {
   "missing": "2026-12-11T08:44:57+00:00",
@@ -771,18 +1514,65 @@
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Weaviate"
  },
+ "webflow": {
+  "ats": "ashby",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Webflow"
+ },
+ "weightsandbiases": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Weights & Biases"
+ },
+ "whatfix": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Whatfix"
+ },
+ "wikimedia": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Wikimedia"
+ },
+ "windsurf": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Windsurf"
+ },
+ "wise": {
+  "ats": "greenhouse",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Wise"
+ },
  "writer": {
   "ats": "ashby",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Writer"
  },
+ "x-ai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "xAI"
+ },
  "xai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "xAI"
  },
+ "xaiinc": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "xAI"
+ },
+ "yellow-ai": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Yellow.ai"
+ },
  "yellowai": {
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Yellow.ai"
+ },
+ "yellowmessenger": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Yellow.ai"
+ },
+ "zalando": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Zalando"
  },
  "zapier": {
   "ats": "ashby",
@@ -793,10 +1583,19 @@
   "missing": "2026-12-11T08:44:57+00:00",
   "name": "Zepto"
  },
+ "zeptonow": {
+  "missing": "2026-12-11T08:47:44+00:00",
+  "name": "Zepto"
+ },
  "zeta": {
   "ats": "lever",
   "found": "2026-12-11T08:44:57+00:00",
   "name": "Zeta"
+ },
+ "zilliz": {
+  "ats": "lever",
+  "found": "2026-12-11T08:47:44+00:00",
+  "name": "Zilliz"
  },
  "zoox": {
   "ats": "lever",
