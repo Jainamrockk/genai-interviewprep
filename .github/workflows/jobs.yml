@@ -2,7 +2,11 @@ name: Refresh Gen AI jobs
 
 on:
   schedule:
-    - cron: "17 */3 * * *"   # every 3 hours (about 2:47, 5:47, 8:47 ... IST)
+    # GitHub often delays or skips scheduled runs, so we try twice an hour and the
+    # "Check age" step skips the run unless the list is at least 2 h 40 min old.
+    # Net effect: a fresh list about every 3 hours even when some runs are dropped.
+    - cron: "11 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -24,7 +28,25 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+      - name: Check age
+        id: age
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime, os
+          due = True
+          if os.environ.get("EVENT") == "schedule":
+              try:
+                  u = json.load(open("data/jobs.json"))["updated"]
+                  age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)
+                  due = age.total_seconds() >= 160 * 60
+              except Exception:
+                  due = True
+          print("due=" + ("true" if due else "false"))
+          PY
+        env:
+          EVENT: ${{ github.event_name }}
       - name: Fetch jobs
+        if: steps.age.outputs.due == 'true'
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
@@ -34,7 +56,7 @@ jobs:
           set -o pipefail
           python3 -u scripts/fetch_jobs.py 2>&1 | tee data/jobs-log.txt
       - name: Commit updated jobs
-        if: always()
+        if: always() && steps.age.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
