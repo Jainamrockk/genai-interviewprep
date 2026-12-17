@@ -1,11 +1,11 @@
-company boards: 2123 jobs in 7s
+company boards: 2124 jobs in 7s
 Remotive: kept 0 of 12 read 
 Remote OK: kept 5 of 100 read 
-Jobicy: kept 83 of 476 read 
-Himalayas: kept 104 of 240 read 
-Arbeitnow: kept 54 of 900 read 
+Jobicy: kept 81 of 477 read 
+Himalayas: kept 111 of 240 read 
+Arbeitnow: kept 56 of 900 read 
 The Muse: kept 0 of 0 read 
 Hacker News: kept 37 of 41 read 
 Adzuna: kept 0 of 0 read optional: needs a free key (not set)
 Jooble: kept 0 of 0 read optional: needs a free key (not set)
-wrote 1492 jobs from 142 sources in 35s
+wrote 1488 jobs from 142 sources in 35s
