@@ -33,6 +33,7 @@ NOW = dt.datetime.now(dt.timezone.utc)
 MAX_AGE_DAYS = 120          # drop postings older than this
 MAX_JOBS = 8000
 RETRY_MISSING_BOARD_DAYS = 7
+MIN_GAP = {"Remotive": 6 * 3600}   # seconds between calls for sources that ask for fewer requests
 
 
 # ───────────────────────── http ─────────────────────────
@@ -474,6 +475,35 @@ def recruitee_jobs(slug, name):
     return out
 
 
+def smartrecruiters_fetch(slug):
+    out, offset = [], 0
+    while offset < 600:
+        d = get(f"https://api.smartrecruiters.com/v1/companies/{urllib.parse.quote(slug)}/postings?limit=100&offset={offset}")
+        if not isinstance(d, dict) or "content" not in d:
+            raise ValueError("not a SmartRecruiters board")
+        out += d["content"]
+        offset += 100
+        if offset >= (d.get("totalFound") or 0):
+            break
+        time.sleep(0.3)
+    return out
+
+
+def smartrecruiters_jobs(slug, name):
+    out = []
+    for j in smartrecruiters_fetch(slug):
+        L = j.get("location") or {}
+        loc = L.get("fullLocation") or ", ".join(x for x in [L.get("city"), L.get("region")] if x)
+        cc = str(L.get("country") or "").lower()
+        lvl = (j.get("experienceLevel") or {}).get("label", "")
+        co = (j.get("company") or {})
+        out.append(make("SmartRecruiters", j.get("name"), co.get("name") or name,
+                        f"https://jobs.smartrecruiters.com/{co.get('identifier') or slug}/{j.get('id')}",
+                        loc=loc, posted=j.get("releasedDate"), remote_flag="Remote" if L.get("remote") else None,
+                        extra_loc=[ISO2.get(cc, "")], level_hint=lvl))
+    return out
+
+
 ATS = {
     "greenhouse": (lambda s: gh_board(s)[1], gh_jobs),
     "lever": (lambda s: lever_fetch(s), lambda s, n: lever_jobs(s, n)),
@@ -481,6 +511,7 @@ ATS = {
     "ashby": (ashby_fetch, ashby_jobs),
     "workable": (lambda s: workable_fetch(s)[1], workable_jobs),
     "recruitee": (recruitee_fetch, recruitee_jobs),
+    "smartrecruiters": (smartrecruiters_fetch, smartrecruiters_jobs),
 }
 
 
@@ -538,7 +569,7 @@ def company_boards(prev_by_source):
             jobs = [j for j in ATS[ats][1](slug, name) if j]
             for j in jobs:
                 j["source"] = name
-                j["via"] = ats.replace("-eu", "").title()
+                j["via"] = {"smartrecruiters": "SmartRecruiters"}.get(ats, ats.replace("-eu", "").title())
             return name, slug, ats, jobs, ""
         except Exception as e:
             return name, slug, ats, None, f"{type(e).__name__}: {str(e)[:80]}"
@@ -555,7 +586,7 @@ def company_boards(prev_by_source):
 
 # ───────────────────────── job boards and feeds ─────────────────────────
 def src_remotive():
-    # Remotive asks for at most ~4 calls a day; this runs once per refresh (4 refreshes a day).
+    # Remotive asks for at most ~4 calls a day, so MIN_GAP below calls it at most every 6 hours.
     d = get("https://remotive.com/api/remote-jobs?search=machine%20learning")
     return [make("Remotive", j.get("title"), j.get("company_name"), j.get("url"), loc=j.get("candidate_required_location", ""),
                  posted=j.get("publication_date"), remote_flag="Remote", sal=clean(j.get("salary"), 50), tags=j.get("tags") or [])
@@ -673,6 +704,33 @@ def src_hn():
     return out
 
 
+def src_workingnomads():
+    d = get("https://www.workingnomads.com/api/exposed_jobs/")
+    out = []
+    for j in d if isinstance(d, list) else []:
+        out.append(make("Working Nomads", j.get("title"), j.get("company_name"), j.get("url"), loc=j.get("location") or "",
+                        posted=j.get("pub_date"), remote_flag="Remote",
+                        tags=[t.strip() for t in str(j.get("tags") or "").split(",")][:4]))
+    return out
+
+
+def src_wwr():
+    """We Work Remotely publishes RSS feeds for syndication."""
+    import xml.etree.ElementTree as ET
+    out = []
+    for feed in ["remote-programming-jobs", "remote-full-stack-programming-jobs", "remote-back-end-programming-jobs", "all-other-remote-jobs"]:
+        raw = get(f"https://weworkremotely.com/categories/{feed}.rss", want="text")
+        for it in ET.fromstring(raw.encode("utf-8")).iter("item"):
+            t = (it.findtext("title") or "")
+            company, _, title = t.partition(": ")
+            if not title:
+                company, title = "", t
+            out.append(make("We Work Remotely", title, company, it.findtext("link"), loc=it.findtext("region") or "",
+                            posted=it.findtext("pubDate"), remote_flag="Remote"))
+        time.sleep(1)
+    return out
+
+
 def src_adzuna():
     app_id, key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
     if not (app_id and key):
@@ -721,6 +779,8 @@ BOARDS_SRC = [
     ("Arbeitnow", "https://www.arbeitnow.com", src_arbeitnow),
     ("The Muse", "https://www.themuse.com", src_muse),
     ("Hacker News", "https://news.ycombinator.com", src_hn),
+    ("Working Nomads", "https://www.workingnomads.com", src_workingnomads),
+    ("We Work Remotely", "https://weworkremotely.com", src_wwr),
     ("Adzuna", "https://www.adzuna.com", src_adzuna),
     ("Jooble", "https://jooble.org", src_jooble),
 ]
@@ -744,8 +804,18 @@ def main():
     comp_jobs, comp_status = company_boards(prev_by_source)
     print(f"company boards: {len(comp_jobs)} jobs in {time.time()-t0:.0f}s", flush=True)
 
+    times_path = os.path.join(ROOT, "data", "source-times.json")
+    try:
+        last_call = json.load(open(times_path))
+    except Exception:
+        last_call = {}
+
     def run(entry):
         name, home, fn = entry
+        gap = MIN_GAP.get(name)
+        if gap and prev_by_source.get(name) and time.time() - last_call.get(name, 0) < gap:
+            return name, home, None, "reused: called less than %d h ago" % (gap // 3600)
+        last_call[name] = time.time()
         try:
             res = fn()
             if res is None:
@@ -758,12 +828,15 @@ def main():
         for name, home, jobs, err in ex.map(run, BOARDS_SRC):
             if jobs is None and not err.startswith("optional"):
                 jobs = prev_by_source.get(name, [])
+                if err.startswith("reused"):
+                    SEEN[name] = len(jobs)
             jobs = jobs or []
             for j in jobs:
                 j["source"], j["via"] = name, name
             all_jobs += jobs
             status.append({"name": name, "kind": "board", "url": home, "count": len(jobs), "error": err})
             print(f"{name}: kept {len(jobs)} of {SEEN.get(name, 0)} read {err}", flush=True)
+    json.dump(last_call, open(times_path, "w"), indent=1, sort_keys=True)
     all_jobs += comp_jobs
     status += comp_status
 

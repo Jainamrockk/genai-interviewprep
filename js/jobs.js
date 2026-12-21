@@ -97,7 +97,7 @@
     if (!ST.lastVisit || Date.now() - new Date(ST.lastVisit) > 30 * 60e3) { ST.prevVisit = ST.lastVisit; }
     ST.lastVisit = new Date().toISOString(); save();
     app.innerHTML = `<div class="row between wrap"><h1>Gen AI jobs worldwide</h1><span class="muted small" id="jmeta">Loading jobs…</span></div>
-      <p class="muted">Gen AI, LLM and ML engineering openings collected from company career pages and public job boards, refreshed every 3 hours. Apply links open the original posting. LinkedIn, Naukri and similar sites don't allow automated collection, so use the ready-made searches at the bottom for those.</p>
+      <p class="muted">Gen AI, LLM and ML engineering openings collected from company career pages and public job boards, refreshed every 2 hours. Apply links open the original posting. LinkedIn, Naukri and similar sites don't allow automated collection, so use the ready-made searches at the bottom for those.</p>
       <div id="jbody"><div class="card empty">Loading jobs…</div></div>`;
     load().then(d => {
       try { draw(app, d, params); }
@@ -253,10 +253,10 @@
     const boardsInfo = (d.sources || []).filter(s => s.kind === "board");
     const comp = (d.sources || []).filter(s => s.kind === "company" && s.count);
     src.innerHTML = `<h3>Where these jobs come from</h3>
-      <p class="muted small">Refreshed automatically every 3 hours. Postings older than ${d.max_age_days || 120} days and duplicates are dropped; when a job appears on several sites, the company's own page is kept.</p>
+      <p class="muted small">Refreshed automatically every 2 hours. Postings older than ${d.max_age_days || 120} days and duplicates are dropped; when a job appears on several sites, the company's own page is kept.</p>
       <h4>Job boards</h4><div class="row gap wrap">${boardsInfo.map(s => `<a class="chip ${s.count ? "chip-co" : "chip-muted"}" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener" title="${esc(s.error || "")}">${esc(s.name)} · ${s.count}</a>`).join("")}</div>
       <h4>Company career pages (${comp.length} with openings)</h4><div class="row gap wrap">${comp.map(s => `<span class="chip">${esc(s.name)} · ${s.count}</span>`).join("")}</div>
-      <p class="muted small">Job listings belong to their original sites: Remotive, Remote OK, Jobicy, Himalayas, Arbeitnow, The Muse and Hacker News, linked above, and each company's own careers page.</p>`;
+      <p class="muted small">Job listings belong to their original sites: Remotive, Remote OK, Jobicy, Himalayas, Arbeitnow, Working Nomads, We Work Remotely, The Muse and Hacker News, linked above, and each company's own careers page.</p>`;
     body.appendChild(src);
   }
 })();

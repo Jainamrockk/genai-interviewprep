@@ -2,11 +2,13 @@ name: Refresh Gen AI jobs
 
 on:
   schedule:
-    # GitHub often delays or skips scheduled runs, so we try twice an hour and the
-    # "Check age" step skips the run unless the list is at least 2 h 40 min old.
-    # Net effect: a fresh list about every 3 hours even when some runs are dropped.
-    - cron: "11 * * * *"
-    - cron: "41 * * * *"
+    # GitHub often delays or skips scheduled runs, so we try four times an hour and the
+    # "Check age" step skips the run unless the list is at least 1 h 50 min old.
+    # Net effect: a fresh list about every 2 hours even when some runs are dropped.
+    - cron: "4 * * * *"
+    - cron: "19 * * * *"
+    - cron: "34 * * * *"
+    - cron: "49 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -38,7 +40,7 @@ jobs:
               try:
                   u = json.load(open("data/jobs.json"))["updated"]
                   age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)
-                  due = age.total_seconds() >= 160 * 60
+                  due = age.total_seconds() >= 110 * 60
               except Exception:
                   due = True
           print("due=" + ("true" if due else "false"))
