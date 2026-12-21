@@ -2,13 +2,11 @@ name: Refresh Gen AI jobs
 
 on:
   schedule:
-    # GitHub often delays or skips scheduled runs, so we try four times an hour and the
-    # "Check age" step skips the run unless the list is at least 1 h 50 min old.
-    # Net effect: a fresh list about every 2 hours even when some runs are dropped.
-    - cron: "4 * * * *"
-    - cron: "19 * * * *"
-    - cron: "34 * * * *"
-    - cron: "49 * * * *"
+    # GitHub's own timer is unreliable for this repo (it often skips runs for 8+ hours),
+    # so each run ends by waiting until the list is 2 hours old and then starting the next
+    # run itself (the "Start next run" job). The hourly timer below only restarts that
+    # chain if it ever breaks; a run that finds a fresh list skips the fetch.
+    - cron: "7 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: jobs-refresh
@@ -36,7 +35,7 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, datetime, os
           due = True
-          if os.environ.get("EVENT") == "schedule":
+          if os.environ.get("EVENT") in ("schedule", "workflow_dispatch"):
               try:
                   u = json.load(open("data/jobs.json"))["updated"]
                   age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)
@@ -67,3 +66,31 @@ jobs:
           git commit -m "Refresh Gen AI jobs ($(date -u +'%Y-%m-%d %H:%M') UTC)"
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 5; done
           exit 1
+
+  next:
+    # Waits until the list is about 2 hours old, then starts the next run of this workflow.
+    needs: refresh
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Wait until the list is 2 hours old
+        run: |
+          python3 - <<'PY'
+          import json, datetime, time
+          try:
+              u = json.load(open("data/jobs.json"))["updated"]
+              age = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(u)).total_seconds()
+          except Exception:
+              age = 0
+          wait = max(0, min(7200, 7200 - age - 120))
+          print(f"list age {age/60:.0f} min, waiting {wait/60:.0f} min")
+          time.sleep(wait)
+          PY
+      - name: Start next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run jobs.yml --ref main --repo "${{ github.repository }}"
