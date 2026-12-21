@@ -4,6 +4,66 @@
   "found": "2026-12-11T08:47:44+00:00",
   "name": "1X"
  },
+ "AVEVA": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "AVEVA"
+ },
+ "BoschGroup": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Bosch"
+ },
+ "Experian": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Experian"
+ },
+ "Freshworks": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Freshworks"
+ },
+ "NielsenIQ": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "NielsenIQ"
+ },
+ "PublicisSapient": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Publicis Sapient"
+ },
+ "Sanofi": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Sanofi"
+ },
+ "ServiceNow": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "ServiceNow"
+ },
+ "SiemensHealthineers": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Siemens Healthineers"
+ },
+ "Ubisoft2": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Ubisoft"
+ },
+ "Visa": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Visa"
+ },
+ "WesternDigital": {
+  "ats": "smartrecruiters",
+  "found": "2026-12-21T03:50:01+00:00",
+  "name": "Western Digital"
+ },
  "abnormalsecurity": {
   "missing": "2026-12-18T14:21:09+00:00",
   "name": "Abnormal Security"
