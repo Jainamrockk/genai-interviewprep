@@ -1,0 +1,39 @@
+name: Refresh full stack jobs
+
+on:
+  schedule:
+    - cron: "37 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - fullstack/scripts/fetch_jobs.py
+      - fullstack/scripts/jobs_config.json
+      - .github/workflows/fullstack-jobs.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fullstack-jobs-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch jobs
+        run: |
+          set -o pipefail
+          python3 -u fullstack/scripts/fetch_jobs.py 2>&1 | tee fullstack/data/jobs-log.txt
+      - name: Commit updated jobs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fullstack/data/
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh full stack jobs ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && exit 0; sleep 7; done
+          exit 1
