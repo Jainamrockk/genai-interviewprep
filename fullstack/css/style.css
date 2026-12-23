@@ -115,3 +115,4 @@ table{width:100%;border-collapse:collapse}td{padding:7px 6px;border-bottom:1px s
 .job .row.gap{margin-top:6px}
 .jlinkform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 @media (max-width:820px){.jfilters{grid-template-columns:1fr 1fr}.jlinkform{grid-template-columns:1fr}}
+.jhead>div:first-child{min-width:0;overflow-wrap:anywhere}.jbtns{flex:none}
