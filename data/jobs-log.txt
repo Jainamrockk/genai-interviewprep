@@ -1,8 +1,8 @@
-company boards: 2157 jobs in 23s
+company boards: 2159 jobs in 10s
 Remotive: kept 0 of 12 read 
 Remote OK: kept 7 of 100 read 
-Jobicy: kept 80 of 458 read 
-Himalayas: kept 137 of 240 read 
+Jobicy: kept 81 of 459 read 
+Himalayas: kept 133 of 240 read 
 Arbeitnow: kept 42 of 900 read 
 The Muse: kept 0 of 0 read 
 Hacker News: kept 34 of 38 read 
@@ -10,4 +10,11 @@ Working Nomads: kept 2 of 37 read
 We Work Remotely: kept 79 of 736 read 
 Adzuna: kept 0 of 0 read optional: needs a free key (not set)
 Jooble: kept 0 of 0 read optional: needs a free key (not set)
-wrote 1602 jobs from 148 sources in 52s
+wrote 1604 jobs from 148 sources in 41s
+Exception ignored while finalizing file <http.client.HTTPResponse object at 0x7f1c9b099810>:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/http/client.py", line 437, in close
+    super().close() # set "closed" flag
+  File "/usr/lib/python3.14/http/client.py", line 450, in flush
+    self.fp.flush()
+ValueError: I/O operation on closed file.
