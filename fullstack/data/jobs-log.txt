@@ -1,12 +1,12 @@
-company boards: 3093 jobs in 12s
-Remote OK: kept 4 of 100 read 
-Jobicy: kept 140 of 448 read 
-Himalayas: kept 165 of 240 read 
-Arbeitnow: kept 87 of 900 read 
+company boards: 3159 jobs in 71s
+Remote OK: kept 3 of 100 read 
+Jobicy: kept 144 of 444 read 
+Himalayas: kept 154 of 240 read 
+Arbeitnow: kept 90 of 900 read 
 The Muse: kept 0 of 0 read 
 Hacker News: kept 56 of 69 read 
-Working Nomads: kept 5 of 37 read 
-We Work Remotely: kept 102 of 683 read 
+Working Nomads: kept 5 of 36 read 
+We Work Remotely: kept 100 of 665 read 
 Adzuna: kept 0 of 0 read optional: needs a free key (not set)
 Jooble: kept 0 of 0 read optional: needs a free key (not set)
-wrote 1243 jobs from 116 sources in 40s
+wrote 1254 jobs from 119 sources in 99s
